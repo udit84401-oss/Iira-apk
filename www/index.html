@@ -839,32 +839,44 @@ async function askAI(text, speakReply = true) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: MODES[currentMode].prompt }] },
         contents: history,
-        generationConfig: { maxOutputTokens: 90 }
+        generationConfig: { maxOutputTokens: 2048 }
       })
     });
 
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder("utf-8");
-    let fullReply = "";
-    let sentenceBuffer = "";
-    aiEl.textContent = "";
+    if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        aiEl.textContent = "Server error (" + res.status + ")" + (errText ? ": " + errText.slice(0, 120) : "");
+        streamDone = true;
+      } else {
+        if (!res.body || !res.body.getReader) {
+          throw new Error("Streaming body unavailable");
+        }
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let fullReply = "";
+        let sentenceBuffer = "";
+        let sseBuffer = "";
+        let apiErr = "";
+        aiEl.textContent = "";
 
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-
-      const chunk = decoder.decode(value, { stream: true });
-      const lines = chunk.split("\n");
-
-      for (const line of lines) {
-        if (line.startsWith("data: ")) {
+        const handleSseLine = (rawLine) => {
+          const line = rawLine.replace(/\r$/, "");
+          if (!line.startsWith("data:")) return;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === "[DONE]") return;
           try {
-            const json = JSON.parse(line.slice(6));
+            const json = JSON.parse(payload);
+            if (json?.error?.message) {
+              apiErr = json.error.message;
+              return;
+            }
             const part = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            if (!part) return;
             fullReply += part;
             sentenceBuffer += part;
             aiEl.innerHTML = renderMarkdown(fullReply);
-            document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
+            const cb = document.getElementById("chatBox");
+            if (cb) cb.scrollTop = cb.scrollHeight;
             setCaption(formatHighlightCaption(fullReply));
 
             if (speakReply && /[.?!।]\s*$/.test(sentenceBuffer)) {
@@ -872,15 +884,33 @@ async function askAI(text, speakReply = true) {
               sentenceBuffer = "";
             }
           } catch (e) {}
+        };
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          sseBuffer += decoder.decode(value, { stream: true });
+          const lines = sseBuffer.split("\n");
+          sseBuffer = lines.pop() || "";
+          for (const line of lines) handleSseLine(line);
+        }
+
+        sseBuffer += decoder.decode();
+        if (sseBuffer.trim()) handleSseLine(sseBuffer);
+
+        if (speakReply && sentenceBuffer.trim()) speakChunk(sentenceBuffer);
+        streamDone = true;
+
+        if (fullReply) {
+          history.push({ role: "model", parts: [{ text: fullReply }] });
+          attachCopyBtn(aiEl, fullReply);
+          saveCurrentChat();
+        } else {
+          aiEl.textContent = apiErr
+            ? "API Error: " + apiErr
+            : "Server se khaali reply aaya (HTTP " + res.status + "). Dobara try karein.";
         }
       }
-    }
-
-    if (speakReply && sentenceBuffer.trim()) speakChunk(sentenceBuffer);
-    streamDone = true;
-
-    if (fullReply) { history.push({ role: "model", parts: [{ text: fullReply }] }); attachCopyBtn(aiEl, fullReply); saveCurrentChat(); }
-    else aiEl.textContent = "API error aaya hai. Key check karein.";
 
     if (!speakReply || activeUtterances === 0) {
       isBusy = false;
@@ -991,7 +1021,7 @@ function startVoice() {
   try { rec.start(); } catch (e) {}
 }
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));}
 let currentChatId = null;
 let pendingImage = null;
 const STORAGE_KEY = "iira_chats_v1";
@@ -1170,7 +1200,7 @@ const DAILY_LIMIT = 20;
 const VIP_CODES = ["IIRA2026", "ULTRONPRO", "BOSS777"];
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister())).catch(() => {});
 }
 
 window.addEventListener("beforeinstallprompt", (e) => {

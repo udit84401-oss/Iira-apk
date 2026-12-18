@@ -26,8 +26,24 @@ jobs:
       - name: Install Capacitor & Generate Android Project
         run: |
           npm install --no-audit --no-fund @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9
+          npm install --no-audit --no-fund -D @capacitor/assets@4 sharp
+          node -e '
+            const fs = require("fs");
+            const sharp = require("sharp");
+            (async () => {
+              await sharp("assets/logo.png")
+                .flatten({ background: { r: 255, g: 255, b: 255 } })
+                .resize(740, 740, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 1 } })
+                .extend({ top: 142, bottom: 142, left: 142, right: 142, background: { r: 255, g: 255, b: 255, alpha: 1 } })
+                .png()
+                .toFile("assets/logo-safe.png");
+              fs.renameSync("assets/logo-safe.png", "assets/logo.png");
+              console.log("Icon padded to 1024x1024 PNG");
+            })();
+          '
           npx cap add android
           node patch-manifest.js
+          npx @capacitor/assets generate --android --iconBackgroundColor '#FFFFFF' --iconBackgroundColorDark '#FFFFFF' --splashBackgroundColor '#FFFFFF' --splashBackgroundColorDark '#FFFFFF'
           npx cap sync android
 
       - name: Build Debug APK
