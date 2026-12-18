@@ -1,0 +1,18 @@
+{
+  "name": "IIRA AI Assistant",
+  "short_name": "IIRA",
+  "description": "Voice & Chat AI Assistant with Ultron Mode",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090c0b",
+  "theme_color": "#090c0b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

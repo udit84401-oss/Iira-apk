@@ -1,0 +1,8 @@
+{
+  "appId": "com.iira.assistant",
+  "appName": "IIRA",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
