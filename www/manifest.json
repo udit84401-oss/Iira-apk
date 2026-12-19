@@ -9,10 +9,16 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "iira-icon-v2.png",
+      "sizes": "2048x2048",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "iira-icon-v2.png",
+      "sizes": "2048x2048",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
