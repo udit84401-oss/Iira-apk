@@ -4,19 +4,31 @@
   "description": "Voice & Chat AI Assistant with Ultron Mode",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090c0b",
-  "theme_color": "#090c0b",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "iira-icon-v2.png",
-      "sizes": "2048x2048",
+      "src": "iira-icon-192-v3.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "iira-icon-v2.png",
-      "sizes": "2048x2048",
+      "src": "iira-icon-512-v3.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "iira-maskable-192-v3.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "iira-maskable-512-v3.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
