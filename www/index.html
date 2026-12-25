@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- IIRA_SPEED_HEAD_START -->
+<link rel="dns-prefetch" href="https://iira.udit84401.workers.dev">
+<link rel="preconnect" href="https://iira.udit84401.workers.dev" crossorigin>
+<!-- IIRA_SPEED_HEAD_END -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>IIRA // EMERGENT GRID</title>
@@ -462,7 +466,7 @@ body.ultron-mode .gl-btn.on{background:rgba(239,68,68,0.24);border-color:#ef4444
   <div class="canvas-ring" onclick="handleOrbTap()">
     <canvas id="orbCanvas" width="380" height="380"></canvas>
   </div>
-  <div class="live-caption" id="liveCaption">Main <span>IIRA</span> hoon, boliye Boss.</div>
+  <div class="live-caption" id="liveCaption">Main <span>IIRA</span> hoon, boliye Aaryan.</div>
   <div class="status-pill"><span class="check-dot"></span><span id="statusText">AI Agent • Ready</span></div>
 </div>
 
@@ -494,7 +498,7 @@ const STREAM_URL = "https://iira.udit84401.workers.dev";
 const MODES = {
   iira: {
     lang: "en-IN", pitch: 1.08, rate: 1.08,
-    prompt: "Tum Iira (smart futuristic Indian female AI assistant) ho. User ko Boss bolkar natural Hinglish mein short aur sharp jawab do (2-3 lines max). Kabhi emojis ya asterisks (*) use mat karo."
+    prompt: "Tum Iira (smart futuristic Indian female AI assistant) ho. User ko Aaryan bolkar natural Hinglish mein short aur sharp jawab do (2-3 lines max). Kabhi emojis ya asterisks (*) use mat karo."
   },
   hindi: {
     lang: "hi-IN", pitch: 1.04, rate: 1.05,
@@ -502,7 +506,7 @@ const MODES = {
   },
   english: {
     lang: "en-GB", pitch: 1.08, rate: 1.06,
-    prompt: "You are Iira, a sharp and loyal AI assistant. Call the user Boss. Reply concisely in 2-3 lines of English. No emojis or asterisks."
+    prompt: "You are Iira, a sharp and loyal AI assistant. Call the user Aaryan. Reply concisely in 2-3 lines of English. No emojis or asterisks."
   },
   ultron: {
     lang: "en-IN", pitch: 0.6, rate: 0.96,
@@ -631,7 +635,7 @@ function setAgent(type) {
     document.body.classList.remove("ultron-mode");
     btnIira.classList.add("active-ai");
     btnUltron.classList.remove("active-ultron");
-    setCaption("Main <span>IIRA</span> hoon, boliye Boss.");
+    setCaption("Main <span>IIRA</span> hoon, boliye Aaryan.");
     setStatus("AI Agent • Ready");
   }
   history = [];
@@ -756,7 +760,7 @@ async function askAI(text, speakReply = true) {
       ? `https://www.youtube.com/results?search_query=${encodeURIComponent(songQuery)}`
       : "https://www.youtube.com";
     window.open(ytUrl, "_blank");
-    const msg = songQuery ? `YouTube par ${songQuery} khol rahi hoon Boss.` : "YouTube khol rahi hoon Boss.";
+    const msg = songQuery ? `YouTube par ${songQuery} khol rahi hoon Aaryan.` : "YouTube khol rahi hoon Aaryan.";
     appendMessage("ai", msg);
     setCaption(formatHighlightCaption(msg));
     streamDone = true;
@@ -767,7 +771,7 @@ async function askAI(text, speakReply = true) {
 
   if (lower.includes("youtube")) {
     window.open("https://www.youtube.com", "_blank");
-    const msg = "YouTube khol rahi hoon Boss.";
+    const msg = "YouTube khol rahi hoon Aaryan.";
     appendMessage("ai", msg);
     streamDone = true;
     if (speakReply) speakChunk(msg);
@@ -776,7 +780,7 @@ async function askAI(text, speakReply = true) {
   }
   if (lower.includes("instagram") || lower.includes("insta")) {
     window.open("https://www.instagram.com", "_blank");
-    const msg = "Instagram khol rahi hoon Boss.";
+    const msg = "Instagram khol rahi hoon Aaryan.";
     appendMessage("ai", msg);
     streamDone = true;
     if (speakReply) speakChunk(msg);
@@ -993,7 +997,7 @@ function startVoice() {
   rec.onstart = () => {
     orbState = "listening";
     setStatus("Listening... (Tap Orb to Stop)");
-    setCaption("Sun rahi hoon, <span>Boss...</span>");
+    setCaption("Sun rahi hoon, <span>Aaryan...</span>");
   };
 
   rec.onresult = (e) => {
@@ -1141,7 +1145,7 @@ function startNewChat() {
   clearPendingImage();
   const box = document.getElementById("chatBox");
   if (box) {
-    box.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.45);font-size:13px;padding:18px">New Chat started. Boliye Boss!</div>';
+    box.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.45);font-size:13px;padding:18px">New Chat started. Boliye Aaryan!</div>';
   }
   toggleSidebar(false);
 }
@@ -1402,7 +1406,8 @@ window.fetch = function(url, opts) {
       }
       const customSys = buildCustomSystemPrompt();
       if (customSys) {
-        const prevTxt = payload.systemInstruction && payload.systemInstruction.parts && payload.systemInstruction.parts[0] ? payload.systemInstruction.parts[0].text : "";
+        if (payload.system_instruction) { if (!payload.systemInstruction) payload.systemInstruction = payload.system_instruction; delete payload.system_instruction; }
+      const prevTxt = payload.systemInstruction && payload.systemInstruction.parts && payload.systemInstruction.parts[0] ? payload.systemInstruction.parts[0].text : "";
         payload.systemInstruction = {
           parts: [{ text: (prevTxt ? prevTxt + "\n\n" : "") + customSys }]
         };
@@ -1720,11 +1725,12 @@ function parseYouTubeAutoPlay(raw) {
     .replace(/^(heys+|oks+)?(iira|ultron|ईरा|अल्ट्रॉन)[,s]*/i, "")
     .replace(/(youtube|यूट्यूब)s*(par|pe|mein|me|on)?/gi, " ")
     .replace(/(play|chalao|bajao|sunao|lagao|karo|kr|do|de|please|pls|song|gaana|music|video|track|बजाओ|चलाओ|सुनाओ|करो|गाना)/gi, " ")
-    .replace(/s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 
   if (!q || q.length < 2) return null;
-  if (!/(play|bajao|chalao|sunao|youtube|song|gaana|बजाओ|चलाओ|सुनाओ|गाना)/i.test(s)) return null;
+  if (/(joke|jokes|chutkula|shayari|sher|kahani|story|stories|poem|kavita|riddle|paheli|fact|facts|quote|quotes|kissa|roast|funny|news|कहानी|शायरी|चुटकुला|जोक|कविता|पहेली)/i.test(s) && !/youtube/i.test(s)) return null;
+    if (!/(play|bajao|chalao|youtube|song|gaana|gana|music|video|track|बजाओ|चलाओ|गाना)/i.test(s)) return null;
   return q;
 }
 
@@ -1885,7 +1891,7 @@ if (typeof askAI === "function") {
     </div>
     <div class="st-group">
       <label><span>Aapka Naam</span></label>
-      <input id="stName" class="st-input" placeholder="Boss" />
+      <input id="stName" class="st-input" placeholder="Aaryan" />
     </div>
     <div class="st-group">
       <label><span>Reply Style</span></label>
@@ -1944,7 +1950,483 @@ if (typeof askAI === "function") {
 </div>
 
 <footer id="iira-copyright-footer" style="position:fixed;bottom:68px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(0,0,0,0.55);color:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:3px 10px;font-size:10px;letter-spacing:0.03em;white-space:nowrap;">
-  &copy; 2026 IIRA by Aryan. All rights reserved.
+  &copy; 2026 IIRA by Aaryan. All rights reserved.
 </footer>
+
+<!-- IIRA_AUTO_LANG_START -->
+<script id="iira-auto-lang-js">
+(function () {
+  function detectLang(text) {
+    if (!text) return "english";
+    var s = String(text).trim();
+    if (/[\u0900-\u097F]/.test(s)) return "hinglish";
+    var re = /\b(kya|kyu|kyun|kyunki|kaise|kaisa|kaisi|kahan|kaha|kaun|kab|kitna|kitni|kitne|hai|hain|hoon|hun|tha|thi|hoga|hogi|honge|karo|karna|karke|karta|karti|karu|karoon|krna|krke|kro|kr|batao|bata|bolo|bol|suno|sunao|dekho|dekh|chalo|ruko|kholo|bajao|chalao|dikhao|banao|likho|padho|bhejo|mujhe|mujhko|mera|meri|mere|tum|tumhe|tumhara|tumhari|aap|aapko|aapka|aapki|hamara|humara|apna|apne|apni|nahi|nhi|nahin|haan|theek|thik|accha|acha|achha|badhiya|badiya|mast|sahi|galat|bahut|bohot|thoda|thodi|zyada|jyada|abhi|aaj|kal|lekin|magar|aur|mein|yeh|woh|kuch|sab|bhi|sirf|wala|wali|wale|chahiye|sakta|sakti|sakte|raha|rahi|rahe|gaya|gayi|gaye|padega|lagta|lagti|pata|pta|samajh|bhai|yaar|dost|namaste|shukriya|dhanyavaad|gaana|mausam|khana|paani|waqt|samay|baat|kaam|ghar|duniya|zindagi|bilkul|zaroor|shayad|ek)\b/i;
+    return re.test(s) ? "hinglish" : "english";
+  }
+
+  function getAutoRule() {
+    var turnHint = (window.__iiraAutoLang === "hinglish")
+      ? "THIS TURN OVERRIDE: The user's latest message is in Hinglish/Hindi. Reply ONLY in natural Hinglish (Roman script, conversational tone)."
+      : (window.__iiraAutoLang === "english")
+        ? "THIS TURN OVERRIDE: The user's latest message is in English. Reply ONLY in clean, natural English (no Hindi or Hinglish words)."
+        : "Mirror the exact language of the user's latest message.";
+    return "\n[AUTO_LANGUAGE_MIRROR - HIGHEST PRIORITY]\nAutomatically detect and mirror the user's language on EVERY single turn: English input -> natural English reply; Hinglish/Hindi input -> natural Hinglish (Roman script) reply. Ignore any earlier fixed Hinglish-only or English-only instruction. Keep replies concise (2-3 lines unless asked for detail), no emojis or asterisks.\n" + turnHint;
+  }
+
+  try {
+    if (typeof MODES !== "undefined" && MODES) {
+      Object.keys(MODES).forEach(function (k) {
+        if (MODES[k]) {
+          MODES[k].lang = "en-IN";
+          if (typeof MODES[k].prompt === "string") {
+            MODES[k].prompt = MODES[k].prompt.replace(/hinglish\s+mein/gi, "user ki language (English ya Hinglish) mein");
+          }
+        }
+      });
+    }
+  } catch (e) {}
+
+  var SR = window.webkitSpeechRecognition || window.SpeechRecognition;
+  if (SR && SR.prototype && SR.prototype.start && !SR.prototype.__iiraAutoPatched) {
+    var origStart = SR.prototype.start;
+    SR.prototype.start = function () {
+      try { this.lang = "en-IN"; } catch (e) {}
+      return origStart.apply(this, arguments);
+    };
+    SR.prototype.__iiraAutoPatched = true;
+  }
+
+  if (window.speechSynthesis && typeof window.speechSynthesis.speak === "function" && !window.speechSynthesis.__iiraAutoPatched) {
+    var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+    window.speechSynthesis.speak = function (utter) {
+      try {
+        if (utter && utter.text) {
+          var l = detectLang(utter.text);
+          var targetLang = (l === "hinglish") ? "hi-IN" : "en-IN";
+          utter.lang = targetLang;
+          var voices = window.speechSynthesis.getVoices() || [];
+          if (voices.length) {
+            var prefix = targetLang.slice(0, 2);
+            var exact = voices.find(function (v) { return (v.lang || "").toLowerCase() === targetLang.toLowerCase(); });
+            var fallback = voices.find(function (v) { return (v.lang || "").toLowerCase().indexOf(prefix) === 0; });
+            utter.voice = exact || fallback || null;
+          }
+        }
+      } catch (e) {}
+      return origSpeak(utter);
+    };
+    window.speechSynthesis.__iiraAutoPatched = true;
+  }
+
+  if (typeof window.buildCustomSystemPrompt === "function" && !window.buildCustomSystemPrompt.__iiraAutoPatched) {
+    var origBuild = window.buildCustomSystemPrompt;
+    window.buildCustomSystemPrompt = function () {
+      var txt = (origBuild.apply(this, arguments) || "").trim();
+      txt = txt.replace(/[^\n]*(hinglish|reply in english|respond in english|only english|only hinglish)[^\n]*/gi, "").trim();
+      return txt;
+    };
+    window.buildCustomSystemPrompt.__iiraAutoPatched = true;
+  }
+
+  if (typeof window.fetch === "function" && !window.fetch.__iiraAutoPatched) {
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      try {
+        if (init && typeof init.body === "string" && init.body.charAt(0) === "{") {
+          var body = JSON.parse(init.body);
+          var userText = "";
+          if (Array.isArray(body.contents)) {
+            for (var i = body.contents.length - 1; i >= 0; i--) {
+              var c = body.contents[i];
+              if (!c.role || c.role === "user") {
+                if (Array.isArray(c.parts)) {
+                  userText = c.parts.map(function (p) { return p && p.text ? p.text : ""; }).join(" ").trim();
+                }
+                if (userText) break;
+              }
+            }
+          }
+          if (userText) {
+            var detected = detectLang(userText);
+            window.__iiraAutoLang = detected;
+            var badge = document.getElementById("iira-auto-lang-badge");
+            if (badge) badge.textContent = detected === "hinglish" ? "AUTO · HI" : "AUTO · EN";
+
+            var si = body.system_instruction || body.systemInstruction;
+            if (si && Array.isArray(si.parts) && si.parts[0] && typeof si.parts[0].text === "string") {
+              var clean = si.parts[0].text
+                .replace(/\n?\[AUTO_LANGUAGE_MIRROR[\s\S]*$/i, "")
+                .replace(/hinglish\s+mein/gi, "user ki language mein");
+              body.system_instruction = { parts: [{ text: clean + getAutoRule() }] };
+              delete body.systemInstruction;
+              init = Object.assign({}, init, { body: JSON.stringify(body) });
+            }
+          }
+        }
+      } catch (e) {}
+      return origFetch.call(this, input, init);
+    };
+    window.fetch.__iiraAutoPatched = true;
+  }
+
+  function setupAutoUI() {
+    var els = document.querySelectorAll("select, button");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.id === "iira-theme-toggle" || el.id === "iira-auto-lang-badge") continue;
+      var rect = el.getBoundingClientRect();
+      var txt = (el.tagName === "SELECT" && el.options && el.selectedIndex >= 0)
+        ? el.options[el.selectedIndex].text
+        : (el.textContent || "");
+      if (rect.top >= 0 && rect.top < 90 && rect.right > window.innerWidth * 0.5 && /\b(hinglish|english|hindi)\b/i.test(txt)) {
+        el.style.setProperty("display", "none", "important");
+        if (!document.getElementById("iira-auto-lang-badge") && el.parentNode) {
+          var badge = document.createElement("span");
+          badge.id = "iira-auto-lang-badge";
+          badge.textContent = "AUTO";
+          badge.style.cssText = "display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(12,12,14,0.72);color:#fff;font-family:ui-monospace,monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;user-select:none;";
+          el.parentNode.insertBefore(badge, el);
+        }
+      }
+    }
+    var stStyle = document.getElementById("stStyle");
+    if (stStyle) {
+      if (!stStyle.querySelector('option[value="auto"]')) {
+        var opt = document.createElement("option");
+        opt.value = "auto";
+        opt.textContent = "Auto (English / Hinglish)";
+        stStyle.insertBefore(opt, stStyle.firstChild);
+      }
+      stStyle.value = "auto";
+      stStyle.disabled = true;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupAutoUI);
+  } else {
+    setupAutoUI();
+  }
+  window.addEventListener("load", function () { setTimeout(setupAutoUI, 150); });
+})();
+</script>
+<!-- IIRA_AUTO_LANG_END -->
+<!-- IIRA_HYBRID_BRAIN_START -->
+<style id="iira-brain-css">
+#iira-brain-btn{position:fixed;top:56px;left:12px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(12,12,14,.85);color:#fff;font-family:ui-monospace,monospace;font-size:10px;font-weight:600;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px)}
+#iira-brain-btn .br-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+html.nothing-os #iira-brain-btn{border-color:rgba(215,25,33,.55)}
+html.nothing-os #iira-brain-btn .br-dot{background:#d71921;box-shadow:0 0 8px #d71921}
+#iira-brain-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);padding:16px;box-sizing:border-box}
+#iira-brain-modal.open{display:flex}
+.iira-br-card{width:100%;max-width:400px;max-height:82vh;overflow-y:auto;background:#0d0d10;color:#f4f4f5;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;font-family:ui-monospace,monospace;box-sizing:border-box}
+.iira-br-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.iira-br-title{font-size:13px;font-weight:700;letter-spacing:.08em}
+.iira-br-close{background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:999px;width:28px;height:28px;cursor:pointer}
+.iira-br-sec{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.iira-br-label{font-size:10px;opacity:.65;letter-spacing:.08em;margin-bottom:6px;text-transform:uppercase}
+.iira-br-row{display:flex;gap:6px;margin-bottom:8px}
+.iira-br-input{flex:1;background:#17171c;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:7px 9px;font-size:12px;font-family:inherit;outline:none}
+.iira-br-add{background:#d71921;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer}
+.iira-br-list{display:flex;flex-direction:column;gap:6px}
+.iira-br-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#16161b;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.4}
+.iira-br-del{background:transparent;color:#ff4d54;border:none;cursor:pointer;font-size:14px;padding:0 4px}
+.iira-br-stat{font-size:10px;opacity:.7;margin-bottom:8px}
+</style>
+<button id="iira-brain-btn" type="button"><span class="br-dot"></span><span>BRAIN</span></button>
+<div id="iira-brain-modal"><div class="iira-br-card">
+  <div class="iira-br-head"><div class="iira-br-title">IIRA HYBRID BRAIN</div><button class="iira-br-close" id="iira-br-close" type="button">x</button></div>
+  <div class="iira-br-stat" id="iira-br-stat"></div>
+  <div class="iira-br-sec">
+    <div class="iira-br-label">Long-Term Memories</div>
+    <div class="iira-br-row"><input class="iira-br-input" id="iira-mem-in" placeholder="e.g. Mera exam Monday ko hai" /><button class="iira-br-add" id="iira-mem-add" type="button">ADD</button></div>
+    <div class="iira-br-list" id="iira-mem-list"></div>
+  </div>
+  <div class="iira-br-sec">
+    <div class="iira-br-label">Instant Custom Replies (0ms)</div>
+    <div class="iira-br-row"><input class="iira-br-input" id="iira-qa-q" placeholder="Trigger (e.g. tumhe kisne banaya)" /></div>
+    <div class="iira-br-row"><input class="iira-br-input" id="iira-qa-a" placeholder="Instant reply..." /><button class="iira-br-add" id="iira-qa-add" type="button">SAVE</button></div>
+    <div class="iira-br-list" id="iira-qa-list"></div>
+  </div>
+</div></div>
+<script id="iira-hybrid-brain-js">
+(function(){
+  var KEY="iira_hybrid_brain_v1",USES_SSE=true;
+  function defB(){return{memories:[],qa:[{q:"tumhe kisne banaya",a:"Mujhe Aaryan ne poora apne smartphone par Termux use karke banaya hai."},{q:"who made you",a:"I was built and deployed by Aaryan entirely on a smartphone using Termux."},{q:"who created you",a:"I was created by Aaryan completely on a phone using Termux."}],localHits:0};}
+  function loadB(){try{var p=JSON.parse(localStorage.getItem(KEY)||"");if(!p||typeof p!=="object")return defB();if(!Array.isArray(p.memories))p.memories=[];if(!Array.isArray(p.qa))p.qa=defB().qa;if(typeof p.localHits!=="number")p.localHits=0;return p;}catch(e){return defB();}}
+  function saveB(b){try{localStorage.setItem(KEY,JSON.stringify(b));}catch(e){}}
+  function isHi(t){return !!t&&(/[\u0900-\u097F]/.test(t)||/\b(kya|kyu|kyun|kaise|kahan|kaha|kaun|kab|kitna|kitni|hai|hain|hoon|hun|karo|karna|batao|bata|bolo|yaad|rakhna|rakho|mera|meri|mere|mujhe|aaj|kal|samay|waqt|tarikh|din|battery|notes|bhool|jao|dikhao|tumhe|kisne|banaya|ka|percent)\b/i.test(t));}
+  function addMem(t){var c=String(t||"").trim();if(c.length<2)return false;var b=loadB(),lo=c.toLowerCase();if(b.memories.some(function(x){return x.toLowerCase()===lo;}))return true;b.memories.unshift(c);b.memories=b.memories.slice(0,35);saveB(b);return true;}
+  function evalMath(raw){
+    var s=String(raw||"").trim().toLowerCase();
+    var p1=s.match(/^([\d.]+)\s*(?:%|percent)\s*of\s*([\d.]+)$/i);
+    if(p1)return Number(((+p1[1]/100)*+p1[2]).toFixed(4)).toString();
+    var p2=s.match(/^([\d.]+)\s*ka\s*([\d.]+)\s*(?:%|percent)$/i);
+    if(p2)return Number(((+p2[2]/100)*+p2[1]).toFixed(4)).toString();
+    var ex=s.replace(/^(calculate|calc|solve|what is|kitna hota hai|batao)\s+/i,"").replace(/\s+(kitna hota hai|kitna hoga|kya hoga|kya hota hai)\??$/i,"").replace(/[×x]/g,"*").replace(/÷/g,"/").replace(/\^/g,"**").replace(/=$/,"").trim();
+    if(!/[+\-*/]/.test(ex)||!/^[0-9+\-*/().\s]+$/.test(ex))return null;
+    try{var v=Function("return ("+ex+")")();return(typeof v==="number"&&isFinite(v))?Number(v.toFixed(4)).toString():null;}catch(e){return null;}
+  }
+  async function tryLocal(txt){
+    var s=String(txt||"").trim(),lo=s.toLowerCase().replace(/[?!.]+$/g,"").trim(),hi=isHi(s),b=loadB();
+    for(var i=0;i<b.qa.length;i++){var q=(b.qa[i].q||"").toLowerCase().trim();if(q&&(lo===q||lo.indexOf(q)!==-1))return b.qa[i].a;}
+    var mm=s.match(/^(?:yaad rakhna(?: ki)?|yaad rakho(?: ki)?|remember(?: that)?|save (?:note|memory)|note karo(?: ki)?|keep in mind(?: that)?)\s+(.+)$/i);
+    if(mm&&mm[1]){addMem(mm[1]);return hi?"Done Aaryan, maine yaad rakh liya: "+mm[1].trim()+".":"Got it, Aaryan. Saved to my memory: "+mm[1].trim()+".";}
+    if(/^(?:meri memory dikhao|kya yaad hai|tumhe kya yaad hai|show (?:my )?memor(?:y|ies)|what do you remember|show (?:my )?notes|mere notes)$/i.test(lo)){
+      if(!b.memories.length)return hi?"Abhi memory khali hai, Aaryan. Bolo: Yaad rakhna...":"My memory is empty right now, Aaryan. Say Remember followed by anything.";
+      var l=b.memories.slice(0,6).map(function(m,i){return(i+1)+". "+m;}).join(" | ");
+      return(hi?"Mujhe ye baatein yaad hain, Aaryan: ":"Here is what I remember, Aaryan: ")+l;
+    }
+    if(/^(?:memory clear karo|clear (?:my )?memor(?:y|ies)|forget everything|sab bhool jao|clear notes)$/i.test(lo)){b.memories=[];saveB(b);return hi?"Memory clear kar di hai, Aaryan.":"All saved memories cleared, Aaryan.";}
+    var now=new Date();
+    if(/^(?:time|what time is it|what's the time|current time|time kya hua(?: hai)?|abhi kya time hai|kitne baje hain|samay kya hua)$/i.test(lo)){
+      var ts=now.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true});
+      return hi?"Abhi "+ts+" baj rahe hain, Aaryan.":"It is currently "+ts+", Aaryan.";
+    }
+    if(/^(?:date|today's date|what is today's date|what date is it|aaj ki date|aaj kya tarikh hai|aaj kaun sa din hai|what day is today)$/i.test(lo)){
+      var ds=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+      return hi?"Aaj "+ds+" hai, Aaryan.":"Today is "+ds+", Aaryan.";
+    }
+    var mr=evalMath(s);
+    if(mr!==null)return hi?"Iska jawab "+mr+" hai, Aaryan.":"The answer is "+mr+", Aaryan.";
+    if(/^(?:battery|battery status|battery kitni hai|check battery|phone battery|kitni battery hai)$/i.test(lo)){
+      if(navigator.getBattery){try{var bt=await navigator.getBattery(),pc=Math.round(bt.level*100);return hi?"Phone ki battery "+pc+"% hai"+(bt.charging?" aur charge ho raha hai":"")+", Aaryan.":"Your battery is at "+pc+"%"+(bt.charging?" and charging":"")+", Aaryan.";}catch(e){}}
+      return hi?"Browser ne battery access block kiya hai, Aaryan.":"Battery status is restricted by this browser, Aaryan.";
+    }
+    return null;
+  }
+  function fakeRes(reply){
+    var p={candidates:[{content:{role:"model",parts:[{text:reply}]},finishReason:"STOP"}],text:reply};
+    return new Response(USES_SSE?("data: "+JSON.stringify(p)+"\n\n"):JSON.stringify(p),{status:200,headers:{"Content-Type":USES_SSE?"text/event-stream; charset=utf-8":"application/json; charset=utf-8"}});
+  }
+  if(typeof window.fetch==="function"&&!window.fetch.__iiraBrain){
+    var prevFetch=window.fetch;
+    window.fetch=async function(input,init){
+      try{
+        if(init&&typeof init.body==="string"&&init.body[0]==="{"){
+          var body=JSON.parse(init.body);
+          if(Array.isArray(body.contents)&&body.contents.length){
+            var ut="";
+            for(var i=body.contents.length-1;i>=0;i--){
+              var c=body.contents[i];
+              if(!c.role||c.role==="user"){ut=(c.parts||[]).map(function(p){return p&&p.text||"";}).join(" ").trim();if(ut)break;}
+            }
+            if(ut){
+              var bd=document.getElementById("iira-auto-lang-badge");
+              if(bd)bd.textContent=isHi(ut)?"AUTO · HI":"AUTO · EN";
+              var lr=await tryLocal(ut);
+              if(lr){var bh=loadB();bh.localHits=(bh.localHits||0)+1;saveB(bh);return fakeRes(lr);}
+              if(ut.length>=6&&ut.length<=160&&ut.indexOf("?")===-1&&/^(my (name|birthday|exam|favorite|favourite|goal|project|phone|college|school|city) is |i live in |i like |i love |mera (naam|birthday|exam|phone|goal|project|city) |mujhe .+ pasand hai)/i.test(ut))addMem(ut);
+              if(body.contents.length>10)body.contents=body.contents.slice(-10);
+              var b=loadB(),ns=new Date().toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
+              var ctx="\n[IIRA_HYBRID_BRAIN]\nCurrent time: "+ns+".";
+              if(b.memories.length)ctx+="\nUser memories: "+b.memories.slice(0,20).join("; ")+".";
+              if(b.qa.length)ctx+="\nCore facts: "+b.qa.slice(0,12).map(function(x){return x.q+" => "+x.a;}).join(" | ")+".";
+              var si=body.system_instruction||body.systemInstruction;
+              var base=(si&&si.parts&&si.parts[0]&&si.parts[0].text||"").replace(/\n?\[IIRA_HYBRID_BRAIN\][\s\S]*$/i,"");
+              body.system_instruction={parts:[{text:base+ctx}]};
+              delete body.systemInstruction;
+              if(!/(detail|explain|code|essay|list|step by step|long|poora|vistar)/i.test(ut))body.generationConfig=Object.assign({},body.generationConfig||{},{maxOutputTokens:260});
+              init=Object.assign({},init,{body:JSON.stringify(body)});
+            }
+          }
+        }
+      }catch(e){}
+      return prevFetch.call(this,input,init);
+    };
+    window.fetch.__iiraBrain=true;
+  }
+  function renderUI(){
+    var b=loadB(),st=document.getElementById("iira-br-stat");
+    if(st)st.textContent="Memories: "+b.memories.length+" | Rules: "+b.qa.length+" | 0ms Hits: "+(b.localHits||0);
+    function fill(id,arr,fn,empty){
+      var el=document.getElementById(id);if(!el)return;el.innerHTML="";
+      if(!arr.length){el.innerHTML='<div class="iira-br-item" style="opacity:.55">'+empty+'</div>';return;}
+      arr.forEach(function(item,idx){
+        var r=document.createElement("div");r.className="iira-br-item";
+        var sp=document.createElement("span");sp.textContent=fn(item);
+        var dl=document.createElement("button");dl.className="iira-br-del";dl.textContent="x";
+        dl.onclick=function(){var nb=loadB();(id==="iira-mem-list"?nb.memories:nb.qa).splice(idx,1);saveB(nb);renderUI();};
+        r.appendChild(sp);r.appendChild(dl);el.appendChild(r);
+      });
+    }
+    fill("iira-mem-list",b.memories,function(m){return m;},'No memories yet. Say "Yaad rakhna..."');
+    fill("iira-qa-list",b.qa,function(x){return x.q+" -> "+x.a;},"No custom rules.");
+  }
+  var modal=document.getElementById("iira-brain-modal");
+  document.getElementById("iira-brain-btn").onclick=function(){renderUI();modal.classList.add("open");};
+  document.getElementById("iira-br-close").onclick=function(){modal.classList.remove("open");};
+  modal.onclick=function(e){if(e.target===modal)modal.classList.remove("open");};
+  document.getElementById("iira-mem-add").onclick=function(){var el=document.getElementById("iira-mem-in");if(addMem(el.value)){el.value="";renderUI();}};
+  document.getElementById("iira-qa-add").onclick=function(){var q=document.getElementById("iira-qa-q"),a=document.getElementById("iira-qa-a");if(!q.value.trim()||!a.value.trim())return;var nb=loadB();nb.qa.unshift({q:q.value.trim(),a:a.value.trim()});saveB(nb);q.value="";a.value="";renderUI();};
+})();
+</script>
+<!-- IIRA_HYBRID_BRAIN_END -->
+
+
+<!-- IIRA_PRO_LAUNCH_START -->
+<style id="iira-pro-css">
+#iira-mode-btn{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(12,12,14,.85);color:#fff;font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
+#iira-mode-btn .md-sq{width:6px;height:6px;background:#fff;transform:rotate(45deg)}
+html.nothing-os #iira-mode-btn{border-color:rgba(215,25,33,.55)}
+html.nothing-os #iira-mode-btn .md-sq{background:#d71921}
+#iira-onboard{position:fixed;inset:0;z-index:10002;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.84);backdrop-filter:blur(8px);padding:20px;box-sizing:border-box}
+#iira-onboard.open{display:flex}
+.iira-ob-card{width:100%;max-width:340px;background:#0a0a0d;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:18px 18px;border:1px solid rgba(215,25,33,.55);border-radius:18px;padding:20px;color:#fff;font-family:ui-monospace,monospace;text-align:center}
+.iira-ob-tag{font-size:10px;letter-spacing:.14em;color:#ff2a32;margin-bottom:6px}
+.iira-ob-h{font-size:16px;font-weight:700;letter-spacing:.06em;margin-bottom:6px}
+.iira-ob-p{font-size:11px;opacity:.72;margin-bottom:14px;line-height:1.5}
+.iira-ob-in{width:100%;box-sizing:border-box;background:#141419;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;color:#fff;font-family:inherit;font-size:13px;text-align:center;outline:none;margin-bottom:12px}
+.iira-ob-btns{display:flex;gap:8px}
+.iira-ob-go{flex:1;background:#d71921;color:#fff;border:none;border-radius:10px;padding:10px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;cursor:pointer}
+.iira-ob-skip{background:rgba(255,255,255,.08);color:#ccc;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:11px;cursor:pointer}
+#iira-timer-box{position:fixed;top:96px;left:50%;transform:translateX(-50%);z-index:9998;display:none;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(12,12,15,.92);border:1px solid rgba(215,25,33,.65);color:#fff;font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.1em;box-shadow:0 0 18px rgba(215,25,33,.3)}
+#iira-timer-box.on{display:inline-flex}
+#iira-timer-dot{width:8px;height:8px;border-radius:50%;background:#d71921;animation:iiraPulse 1s infinite}
+#iira-timer-stop{background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:999px;padding:2px 8px;font-size:10px;font-family:inherit;cursor:pointer}
+@keyframes iiraPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+</style>
+<button id="iira-mode-btn" type="button"><span class="md-sq"></span><span id="iira-mode-lbl">MINIMAL</span></button>
+<div id="iira-timer-box"><span id="iira-timer-dot"></span><span id="iira-timer-val">00:00</span><button id="iira-timer-stop" type="button">STOP</button></div>
+<div id="iira-onboard"><div class="iira-ob-card">
+  <div class="iira-ob-tag">● NOTHING COMMUNITY EDITION</div>
+  <div class="iira-ob-h">WELCOME TO IIRA</div>
+  <div class="iira-ob-p">Built 100% on a phone by Aaryan. Private local memory, zero login. What should I call you?</div>
+  <input id="iira-ob-in" class="iira-ob-in" placeholder="Enter your name..." maxlength="24" />
+  <div class="iira-ob-btns"><button id="iira-ob-go" class="iira-ob-go" type="button">LAUNCH IIRA</button><button id="iira-ob-skip" class="iira-ob-skip" type="button">SKIP</button></div>
+</div></div>
+<script id="iira-pro-js">
+(function(){
+  var USES_SSE=true,NAME_KEY="iira_user_name",MODE_KEY="iira_persona_mode";
+  var MODES=["MINIMAL","TACTICAL","DOST"];
+  var RULES={
+    MINIMAL:"Style: Ultra-crisp Nothing OS minimalist. Maximum 1-2 short punchy lines. Zero fluff.",
+    TACTICAL:"Style: Sleek sci-fi HUD tactical AI (J.A.R.V.I.S. inspired). Calm, sharp, smart, concise.",
+    DOST:"Style: Chill, witty, friendly companion. Natural conversational warmth, short replies."
+  };
+  var actx=null;
+  function haptic(ms){try{if(navigator.vibrate)navigator.vibrate(ms||12);}catch(e){}}
+  function blip(freq,dur,vol){
+    try{
+      var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      if(!actx)actx=new C();if(actx.state==="suspended")actx.resume();
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type="triangle";o.frequency.value=freq||680;
+      g.gain.setValueAtTime(vol||0.035,actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+(dur||0.04));
+      o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(dur||0.04));
+    }catch(e){}
+  }
+  document.addEventListener("click",function(e){if(e.target.closest("button,a,canvas")){haptic(10);blip(720,0.03,0.028);}},true);
+
+  function getName(){try{return localStorage.getItem(NAME_KEY)||"";}catch(e){return "";}}
+  function setName(n){
+    var v=String(n||"").trim()||"Friend";
+    try{localStorage.setItem(NAME_KEY,v);}catch(e){}
+    applyNameUI(v);
+  }
+  function applyNameUI(n){
+    if(!n||n==="Aaryan")return;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    var node;
+    while((node=w.nextNode())){
+      var p=node.parentElement;
+      if(!p||p.id==="iira-copyright-footer"||p.closest("#iira-copyright-footer,#iira-onboard,#iira-brain-modal"))continue;
+      if(/\bAaryan\b/.test(node.nodeValue)&&/boliye|Sun rahi|Main IIRA/i.test(node.nodeValue)){
+        node.nodeValue=node.nodeValue.replace(/\bAaryan\b/g,n);
+      }
+    }
+  }
+
+  var ob=document.getElementById("iira-onboard"),obIn=document.getElementById("iira-ob-in");
+  if(!getName()){setTimeout(function(){ob.classList.add("open");},500);}
+  else{window.addEventListener("load",function(){setTimeout(function(){applyNameUI(getName());},250);});}
+  document.getElementById("iira-ob-go").onclick=function(){setName(obIn.value||"Friend");ob.classList.remove("open");haptic(20);blip(880,0.06,0.04);};
+  document.getElementById("iira-ob-skip").onclick=function(){setName("Friend");ob.classList.remove("open");};
+  obIn.onkeydown=function(e){if(e.key==="Enter")document.getElementById("iira-ob-go").click();};
+
+  function getMode(){try{var m=localStorage.getItem(MODE_KEY);return MODES.indexOf(m)!==-1?m:"MINIMAL";}catch(e){return "MINIMAL";}}
+  var mLbl=document.getElementById("iira-mode-lbl");
+  if(mLbl)mLbl.textContent=getMode();
+  document.getElementById("iira-mode-btn").onclick=function(){
+    var next=MODES[(MODES.indexOf(getMode())+1)%MODES.length];
+    try{localStorage.setItem(MODE_KEY,next);}catch(e){}
+    if(mLbl)mLbl.textContent=next;
+    haptic(15);blip(820,0.045,0.035);
+  };
+
+  var tId=null,tLeft=0,tBox=document.getElementById("iira-timer-box"),tVal=document.getElementById("iira-timer-val");
+  function stopTimer(){if(tId){clearInterval(tId);tId=null;}tBox.classList.remove("on");}
+  function startTimer(sec){
+    stopTimer();tLeft=sec;tBox.classList.add("on");
+    function draw(){var m=Math.floor(tLeft/60),s=tLeft%60;tVal.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+    draw();
+    tId=setInterval(function(){
+      tLeft--;draw();
+      if(tLeft<=0){stopTimer();haptic([120,80,120,80,180]);blip(960,0.18,0.06);setTimeout(function(){blip(1180,0.22,0.06);},220);}
+    },1000);
+  }
+  document.getElementById("iira-timer-stop").onclick=stopTimer;
+
+  function fakeRes(reply){
+    var p={candidates:[{content:{role:"model",parts:[{text:reply}]},finishReason:"STOP"}],text:reply};
+    return new Response(USES_SSE?("data: "+JSON.stringify(p)+"\n\n"):JSON.stringify(p),{status:200,headers:{"Content-Type":USES_SSE?"text/event-stream; charset=utf-8":"application/json; charset=utf-8"}});
+  }
+
+  if(typeof window.fetch==="function"&&!window.fetch.__iiraPro){
+    var prevFetch=window.fetch;
+    window.fetch=async function(input,init){
+      try{
+        if(init&&typeof init.body==="string"&&init.body[0]==="{"){
+          var body=JSON.parse(init.body);
+          if(Array.isArray(body.contents)&&body.contents.length){
+            var ut="";
+            for(var i=body.contents.length-1;i>=0;i--){
+              var c=body.contents[i];
+              if(!c.role||c.role==="user"){ut=(c.parts||[]).map(function(p){return p&&p.text||"";}).join(" ").trim();if(ut)break;}
+            }
+            if(ut){
+              var uName=getName()||"Friend",lo=ut.toLowerCase();
+              var nm=ut.match(/^(?:call me|my name is|mera naam)\s+([a-zA-Z\u0900-\u097F]{2,20})(?:\s+hai)?[.!]?$/i);
+              if(nm&&nm[1]){setName(nm[1]);return fakeRes(/mera naam/i.test(ut)?"Done "+nm[1]+", ab se main aapko "+nm[1]+" hi bulaungi.":"Got it, "+nm[1]+". I will call you "+nm[1]+" from now on.");}
+              if(/^(?:stop timer|cancel timer|timer band karo|focus band karo)/i.test(lo)){stopTimer();return fakeRes("Focus timer stopped, "+uName+".");}
+              var tm=lo.match(/(?:timer|focus|pomodoro).*?(\d+)\s*(min|minute|minutes|sec|second|seconds|m|s)\b|(\d+)\s*(min|minute|minutes|sec|second|seconds)\s*(?:ka\s*)?(?:timer|focus)/i);
+              if(tm){
+                var num=parseInt(tm[1]||tm[3],10),unit=(tm[2]||tm[4]||"min");
+                var secs=/^s/i.test(unit)?num:num*60;
+                if(secs>0&&secs<=7200){startTimer(secs);haptic(25);blip(900,0.07,0.04);return fakeRes("Glyph Focus Timer started for "+num+" "+(/^s/i.test(unit)?"seconds":"minutes")+", "+uName+".");}
+              }
+              var mode=getMode();
+              var proRule="\n[IIRA_PRO_MODE]\nActive Persona: "+mode+". "+RULES[mode]+"\nUser's name: "+uName+". Address the user as "+uName+" naturally. Never call them Boss. If asked who created you, say Aaryan built you 100% on a phone using Termux.";
+              var si=body.system_instruction||body.systemInstruction;
+              var base=(si&&si.parts&&si.parts[0]&&si.parts[0].text||"").replace(/\n?\[IIRA_PRO_MODE\][\s\S]*$/i,"").replace(/\n?\[USER_NAME_RULE\][^\n]*/g,"");
+              body.system_instruction={parts:[{text:base+proRule}]};
+              delete body.systemInstruction;
+              init=Object.assign({},init,{body:JSON.stringify(body)});
+            }
+          }
+        }
+      }catch(e){}
+      var res=await prevFetch.call(this,input,init);
+      if(res&&res.ok){haptic(8);blip(560,0.035,0.025);}
+      return res;
+    };
+    window.fetch.__iiraPro=true;
+  }
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}
+})();
+</script>
+<!-- IIRA_PRO_LAUNCH_END -->
+
+
+<!-- IIRA_SPEED_JS_START -->
+<script id="iira-speed-js">
+(function(){
+  var W="https://iira.udit84401.workers.dev";
+  try{fetch(W,{method:"OPTIONS",mode:"cors"}).catch(function(){});}catch(e){}
+  try{if(window.speechSynthesis){window.speechSynthesis.getVoices();}}catch(e){}
+})();
+</script>
+<!-- IIRA_SPEED_JS_END -->
 </body>
 </html>
