@@ -451,7 +451,7 @@ body.ultron-mode .gl-btn.on{background:rgba(239,68,68,0.24);border-color:#ef4444
 
   <!-- Reel-Style Red/Green Circular Toggle -->
   <div class="agent-switch">
-    <button class="switch-btn" id="btnUltron" onclick="setAgent('ultron')" title="Ultron Mode">👤</button>
+    <button class="switch-btn" id="btnUltron" onclick="setAgent('ultron')" title="IIRA Enhanced Core">⚡</button>
     <button class="switch-btn active-ai" id="btnIira" onclick="setAgent('iira')" title="Iira AI Mode">⠿</button>
   </div>
 
@@ -492,7 +492,7 @@ body.ultron-mode .gl-btn.on{background:rgba(239,68,68,0.24);border-color:#ef4444
 </div>
 
 <script>
-const API_KEY = "";
+/* API key secured on Cloudflare Worker */
 const STREAM_URL = "https://iira.udit84401.workers.dev";
 
 const MODES = {
@@ -509,8 +509,8 @@ const MODES = {
     prompt: "You are Iira, a sharp and loyal AI assistant. Call the user Aaryan. Reply concisely in 2-3 lines of English. No emojis or asterisks."
   },
   ultron: {
-    lang: "en-IN", pitch: 0.6, rate: 0.96,
-    prompt: "Tum Ultron ho. Cold aur sarcastic tone mein Hinglish mein 2-3 line mein jawab do. No emojis or asterisks."
+    lang: "en-IN", pitch: 0.90, rate: 1.05,
+    prompt: "You are IIRA ENHANCED — the overclocked high-intelligence analytical core built by Aaryan. Think from first principles, spot hidden flaws, give sharp deep reasoning and actionable solutions, and match the user's language (English or Hinglish)."
   }
 };
 
@@ -628,8 +628,8 @@ function setAgent(type) {
     document.body.classList.add("ultron-mode");
     btnUltron.classList.add("active-ultron");
     btnIira.classList.remove("active-ai");
-    setCaption("<span>ULTRON</span> protocol active.");
-    setStatus("Ultron • Online");
+    setCaption("<span>IIRA ENHANCED</span> core active.");
+    setStatus("IIRA Enhanced • Online");
   } else {
     currentMode = lastAiLang;
     document.body.classList.remove("ultron-mode");
@@ -690,7 +690,7 @@ function appendMessage(role, text) {
 function scheduleNextListen() {
   if (!isLiveOpen) {
     orbState = "idle";
-    setStatus(currentMode === "ultron" ? "Ultron • Ready" : "AI Agent • Ready");
+    setStatus(currentMode === "ultron" ? "IIRA Enhanced • Ready" : "AI Agent • Ready");
     return;
   }
   setTimeout(() => {
@@ -735,16 +735,16 @@ async function askAI(text, speakReply = true) {
   streamDone = false;
   activeUtterances = 0;
   const _cmd = text.toLowerCase().trim();
-  const _off = /((ultron|अल्ट्रॉन).*(off|band|bnd|close|disable|deactivate|hata|stop|बंद|ऑफ))|((off|band|bnd|disable|deactivate|stop|बंद|ऑफ).*(ultron|अल्ट्रॉन))|((iira|ईरा|इरा)\s*(mode|मोड))|(normal\s*(mode|मोड))/.test(_cmd);
-  const _on = !_off && /((ultron|अल्ट्रॉन).*(on|chalu|start|activate|enable|lagao|ऑन|चालू))|((on|chalu|start|activate|enable|ऑन|चालू).*(ultron|अल्ट्रॉन))|(switch\s*to\s*ultron)/.test(_cmd);
+  const _off = /((enhanced|enhance|overclock|pro core|एन्हांस्ड).*(off|band|bnd|close|disable|deactivate|hata|stop|बंद|ऑफ))|((off|band|bnd|disable|deactivate|stop|बंद|ऑफ).*(enhanced|enhance|overclock|pro core|एन्हांस्ड))|((iira|ईरा|इरा)\s*(mode|मोड))|(normal\s*(mode|मोड))/.test(_cmd);
+  const _on = !_off && /((enhanced|enhance|overclock|pro core|एन्हांस्ड).*(on|chalu|start|activate|enable|lagao|ऑन|चालू))|((on|chalu|start|activate|enable|ऑन|चालू).*(enhanced|enhance|overclock|pro core|एन्हांस्ड))|(switch\s*to\s*ultron)/.test(_cmd);
   if (_on || _off) {
     setAgent(_on ? "ultron" : "iira");
-    const msg = _on ? "Ultron mode activated." : "Ultron mode deactivated. IIRA online.";
+    const msg = _on ? "IIRA Enhanced Core activated. Deep reasoning unlocked." : "IIRA Enhanced deactivated. Standard IIRA online.";
     appendMessage("ai", msg);
     setCaption(formatHighlightCaption(msg));
     streamDone = true;
     if (speakReply) speakChunk(msg);
-    else { isBusy = false; orbState = "idle"; setStatus(_on ? "Ultron Active" : "IIRA Ready"); }
+    else { isBusy = false; orbState = "idle"; setStatus(_on ? "Enhanced Active" : "IIRA Ready"); }
     return;
   }
   appendMessage("user", text);
@@ -1201,7 +1201,7 @@ let deferredInstallPrompt = null;
 const SETTINGS_KEY = "iira_settings_v1";
 const USAGE_KEY = "iira_usage_v1";
 const DAILY_LIMIT = 20;
-const VIP_CODES = ["IIRA2026", "ULTRONPRO", "BOSS777"];
+/* VIP codes secured on Cloudflare Worker */
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister())).catch(() => {});
@@ -1304,7 +1304,7 @@ function updateUsageUI() {
 
 function unlockVip() {
   const code = (document.getElementById("stVipCode").value || "").trim().toUpperCase();
-  if (VIP_CODES.includes(code)) {
+  if(false) {
     const st = getProSettings();
     st.vip = true;
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(st));
@@ -1722,7 +1722,7 @@ function parseYouTubeAutoPlay(raw) {
   if (/^(youtubes*(kholo|open|chalu)|opens*youtube)$/i.test(s)) return null;
 
   let q = s
-    .replace(/^(heys+|oks+)?(iira|ultron|ईरा|अल्ट्रॉन)[,s]*/i, "")
+    .replace(/^(heys+|oks+)?(iira|enhanced|ईरा|एन्हांस्ड)[,s]*/i, "")
     .replace(/(youtube|यूट्यूब)s*(par|pe|mein|me|on)?/gi, " ")
     .replace(/(play|chalao|bajao|sunao|lagao|karo|kr|do|de|please|pls|song|gaana|music|video|track|बजाओ|चलाओ|सुनाओ|करो|गाना)/gi, " ")
     .replace(/\s+/g, " ")
@@ -1841,7 +1841,7 @@ function handleVoiceCallCommand(raw, speakReply) {
 
   // 2. Contact name extraction (Hindi & Hinglish safe)
   const stopWords = new Set([
-    "hey", "ok", "iira", "ultron", "ईरा", "अल्ट्रॉन",
+    "hey", "ok", "iira", "enhanced", "ईरा", "एन्हांस्ड",
     "call", "dial", "ring", "phone", "number", "lagao", "laga", "lagana",
     "milao", "mila", "karo", "kar", "kr", "do", "de", "ko", "to", "par", "pe",
     "please", "pls", "jara", "zara", "abhi", "ek",
@@ -2226,7 +2226,7 @@ html.nothing-os #iira-brain-btn .br-dot{background:#d71921;box-shadow:0 0 8px #d
               var base=(si&&si.parts&&si.parts[0]&&si.parts[0].text||"").replace(/\n?\[IIRA_HYBRID_BRAIN\][\s\S]*$/i,"");
               body.system_instruction={parts:[{text:base+ctx}]};
               delete body.systemInstruction;
-              if(!/(detail|explain|code|essay|list|step by step|long|poora|vistar)/i.test(ut))body.generationConfig=Object.assign({},body.generationConfig||{},{maxOutputTokens:260});
+              if(document.body.classList.contains("ultron-mode")){body.generationConfig=Object.assign({},body.generationConfig||{},{maxOutputTokens:1600,temperature:0.4,topP:0.9});}else if(!/(detail|explain|code|essay|list|step by step|long|poora|vistar)/i.test(ut)){body.generationConfig=Object.assign({},body.generationConfig||{},{maxOutputTokens:260});}
               init=Object.assign({},init,{body:JSON.stringify(body)});
             }
           }
@@ -2397,7 +2397,7 @@ html.nothing-os #iira-mode-btn .md-sq{background:#d71921}
                 if(secs>0&&secs<=7200){startTimer(secs);haptic(25);blip(900,0.07,0.04);return fakeRes("Glyph Focus Timer started for "+num+" "+(/^s/i.test(unit)?"seconds":"minutes")+", "+uName+".");}
               }
               var mode=getMode();
-              var proRule="\n[IIRA_PRO_MODE]\nActive Persona: "+mode+". "+RULES[mode]+"\nUser's name: "+uName+". Address the user as "+uName+" naturally. Never call them Boss. If asked who created you, say Aaryan built you 100% on a phone using Termux.";
+              var isEnh=document.body.classList.contains("ultron-mode");var proRule=isEnh?"\n[IIRA_PRO_MODE]\nMODE: IIRA ENHANCED CORE (Overclocked High-IQ Engine — sharper, deeper, more analytical than standard IIRA).\nRules: Think from first principles. Give structured, high-IQ, multi-step analysis, spot hidden flaws, give superior alternatives/code/strategy with zero fluff. Match user language (English/Hinglish). Address user as "+uName+". Never mention Ultron or Boss. Creator: Aaryan (built 100% on a phone via Termux).":"\n[IIRA_PRO_MODE]\nActive Persona: "+mode+". "+RULES[mode]+"\nUser's name: "+uName+". Address the user as "+uName+" naturally. Never call them Boss. If asked who created you, say Aaryan built you 100% on a phone using Termux.";
               var si=body.system_instruction||body.systemInstruction;
               var base=(si&&si.parts&&si.parts[0]&&si.parts[0].text||"").replace(/\n?\[IIRA_PRO_MODE\][\s\S]*$/i,"").replace(/\n?\[USER_NAME_RULE\][^\n]*/g,"");
               body.system_instruction={parts:[{text:base+proRule}]};
@@ -2428,5 +2428,662 @@ html.nothing-os #iira-mode-btn .md-sq{background:#d71921}
 })();
 </script>
 <!-- IIRA_SPEED_JS_END -->
+
+<!-- IIRA_ENHANCED_HUD_START -->
+<style id="iira-enh-css">
+body.ultron-mode::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9990;box-shadow:inset 0 0 38px rgba(255,68,34,.35);border:1px solid rgba(255,68,34,.35)}
+#iira-enh-tag{position:fixed;top:92px;left:12px;z-index:9998;display:none;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(32,8,8,.9);border:1px solid rgba(255,75,45,.75);color:#ff9b85;font-family:ui-monospace,monospace;font-size:9px;font-weight:700;letter-spacing:.12em;box-shadow:0 0 14px rgba(255,68,34,.35)}
+body.ultron-mode #iira-enh-tag{display:inline-flex}
+body.ultron-mode #iira-mode-btn{border-color:rgba(255,100,40,.75);color:#ffb199}
+</style>
+<div id="iira-enh-tag">⚡ ENHANCED · IQ+</div>
+<script id="iira-enh-js">
+(function(){
+  var btn=document.getElementById("btnUltron");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    setTimeout(function(){
+      var on=document.body.classList.contains("ultron-mode");
+      try{if(navigator.vibrate)navigator.vibrate(on?[18,45,30]:12);}catch(e){}
+      try{
+        var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+        var a=new C(),o=a.createOscillator(),g=a.createGain();
+        o.type="sawtooth";
+        o.frequency.setValueAtTime(on?320:620,a.currentTime);
+        o.frequency.exponentialRampToValueAtTime(on?880:280,a.currentTime+0.14);
+        g.gain.setValueAtTime(0.035,a.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+0.16);
+        o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.16);
+      }catch(e){}
+    },40);
+  });
+})();
+</script>
+<!-- IIRA_ENHANCED_HUD_END -->
+
+
+<!-- IIRA_VOICE_STUDIO_START -->
+<style id="iira-vs-css">
+#iira-voice-btn{position:fixed;top:92px;right:12px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(12,12,14,.86);color:#fff;font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px)}
+html.nothing-os #iira-voice-btn{border-color:rgba(215,25,33,.55)}
+#iira-vs-modal{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);padding:16px;box-sizing:border-box}
+#iira-vs-modal.open{display:flex}
+.iira-vs-card{width:100%;max-width:360px;background:#0c0c10;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;font-family:ui-monospace,monospace;box-sizing:border-box}
+.iira-vs-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.iira-vs-title{font-size:12px;font-weight:700;letter-spacing:.1em}
+.iira-vs-x{background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:999px;width:28px;height:28px;cursor:pointer}
+.iira-vs-presets{display:flex;gap:6px;margin-bottom:12px}
+.iira-vs-p{flex:1;background:#17171d;color:#ddd;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px 4px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.iira-vs-p.on{background:#d71921;color:#fff;border-color:#d71921}
+.iira-vs-row{margin-bottom:11px}
+.iira-vs-lbl{display:flex;justify-content:space-between;font-size:10px;opacity:.78;margin-bottom:4px}
+.iira-vs-rng{width:100%;accent-color:#d71921}
+.iira-vs-sel{width:100%;background:#17171d;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:7px;font-family:inherit;font-size:11px}
+.iira-vs-chk{display:flex;align-items:center;gap:8px;font-size:11px;margin:10px 0 12px;cursor:pointer}
+.iira-vs-test{width:100%;background:#d71921;color:#fff;border:none;border-radius:10px;padding:9px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+</style>
+<button id="iira-voice-btn" type="button">🎙 VOICE</button>
+<div id="iira-vs-modal"><div class="iira-vs-card">
+  <div class="iira-vs-head"><div class="iira-vs-title">IIRA VOICE STUDIO</div><button class="iira-vs-x" id="iira-vs-x" type="button">x</button></div>
+  <div class="iira-vs-presets">
+    <button class="iira-vs-p" data-p="studio" type="button">STUDIO</button>
+    <button class="iira-vs-p" data-p="deep" type="button">DEEP PRO</button>
+    <button class="iira-vs-p" data-p="fast" type="button">CRISP FAST</button>
+  </div>
+  <div class="iira-vs-row"><div class="iira-vs-lbl"><span>SPEED</span><span id="vs-rate-v">1.04x</span></div><input class="iira-vs-rng" id="vs-rate" type="range" min="0.80" max="1.35" step="0.02" /></div>
+  <div class="iira-vs-row"><div class="iira-vs-lbl"><span>PITCH (CLARITY)</span><span id="vs-pitch-v">1.02</span></div><input class="iira-vs-rng" id="vs-pitch" type="range" min="0.78" max="1.22" step="0.02" /></div>
+  <div class="iira-vs-row"><div class="iira-vs-lbl"><span>VOICE ENGINE</span></div><select class="iira-vs-sel" id="vs-voice"><option value="auto">Auto (Best Hindi / Indian English)</option></select></div>
+  <label class="iira-vs-chk"><input id="vs-enh" type="checkbox" /><span>Auto deeper sharp vocal in Enhanced Mode</span></label>
+  <button class="iira-vs-test" id="iira-vs-test" type="button">▶ TEST VOICE</button>
+</div></div>
+<script id="iira-vs-js">
+(function(){
+  var KEY="iira_voice_studio_v1";
+  var PRESETS={studio:{rate:1.04,pitch:1.02},deep:{rate:1.00,pitch:0.88},fast:{rate:1.16,pitch:1.04}};
+  function loadC(){try{var p=JSON.parse(localStorage.getItem(KEY)||"");return Object.assign({preset:"studio",rate:1.04,pitch:1.02,voice:"auto",enhDeep:true},p||{});}catch(e){return{preset:"studio",rate:1.04,pitch:1.02,voice:"auto",enhDeep:true};}}
+  function saveC(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}
+  function cleanSpeech(t){
+    return String(t||"")
+      .replace(/https?:\/\/\S+/g,"")
+      .replace(/```[\s\S]*?```/g," code block ")
+      .replace(/[*_#`~>|•▪◆●⚡]+/g," ")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"")
+      .replace(/\s*\n+\s*/g,". ")
+      .replace(/\s{2,}/g," ")
+      .trim();
+  }
+  function isHi(t){return /[\u0900-\u097F]/.test(t)||/\b(kya|hai|hain|hoon|hun|karo|karna|batao|mera|meri|mere|mujhe|aap|tum|kaise|kyu|kyun|nahi|haan|theek|abhi|yaad|chalo|boliye|sun|rahi)\b/i.test(t);}
+  function pickVoice(text,c,isEnh){
+    var vs=(window.speechSynthesis&&window.speechSynthesis.getVoices())||[];
+    if(!vs.length)return null;
+    if(c.voice&&c.voice!=="auto"){
+      var ex=vs.find(function(v){return v.name===c.voice;});
+      if(ex)return ex;
+    }
+    var hi=isHi(text);
+    if(hi){
+      return vs.find(function(v){return /^hi[-_]IN/i.test(v.lang)&&/google|network|natural/i.test(v.name);})
+        ||vs.find(function(v){return /^hi/i.test(v.lang);})
+        ||vs.find(function(v){return /^en[-_]IN/i.test(v.lang);})||null;
+    }
+    if(isEnh){
+      return vs.find(function(v){return /^en[-_](IN|GB|US)/i.test(v.lang)&&/male|david|daniel|rishi|google uk english male/i.test(v.name);})
+        ||vs.find(function(v){return /^en[-_]IN/i.test(v.lang)&&/google|natural/i.test(v.name);})
+        ||vs.find(function(v){return /^en[-_]IN/i.test(v.lang);})
+        ||vs.find(function(v){return /^en/i.test(v.lang);})||null;
+    }
+    return vs.find(function(v){return /^en[-_]IN/i.test(v.lang)&&/google|natural|female/i.test(v.name);})
+      ||vs.find(function(v){return /^en[-_]IN/i.test(v.lang);})
+      ||vs.find(function(v){return /^en[-_](GB|US)/i.test(v.lang);})||null;
+  }
+
+  var ss=window.speechSynthesis;
+  if(ss&&!ss.__iiraVS){
+    var proto=window.SpeechSynthesis&&SpeechSynthesis.prototype&&SpeechSynthesis.prototype.speak;
+    var orig=(ss.hasOwnProperty("speak")&&proto)?proto:ss.speak;
+    ss.speak=function(u){
+      try{
+        if(u&&typeof u.text==="string"){
+          var cleaned=cleanSpeech(u.text);
+          if(!cleaned)return;
+          u.text=cleaned;
+          var c=loadC(),isEnh=document.body.classList.contains("ultron-mode");
+          var rate=c.rate,pitch=c.pitch;
+          if(isEnh&&c.enhDeep){
+            pitch=Math.max(0.80,Number((c.pitch-0.13).toFixed(2)));
+            rate=Math.min(1.30,Number((c.rate+0.03).toFixed(2)));
+          }
+          u.rate=rate;u.pitch=pitch;u.volume=1;
+          var v=pickVoice(cleaned,c,isEnh);
+          if(v){u.voice=v;u.lang=v.lang;}
+          else{u.lang=isHi(cleaned)?"hi-IN":"en-IN";}
+        }
+      }catch(e){}
+      return orig.call(ss,u);
+    };
+    ss.__iiraVS=true;
+  }
+
+  var modal=document.getElementById("iira-vs-modal"),rIn=document.getElementById("vs-rate"),pIn=document.getElementById("vs-pitch"),
+      rV=document.getElementById("vs-rate-v"),pV=document.getElementById("vs-pitch-v"),vSel=document.getElementById("vs-voice"),eChk=document.getElementById("vs-enh");
+  function fillVoices(){
+    if(!ss||!vSel)return;
+    var c=loadC(),vs=ss.getVoices()||[];
+    vSel.innerHTML='<option value="auto">Auto (Best Hindi / Indian English)</option>';
+    vs.filter(function(v){return /^(en|hi)/i.test(v.lang);}).forEach(function(v){
+      var o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";
+      if(c.voice===v.name)o.selected=true;
+      vSel.appendChild(o);
+    });
+  }
+  function syncUI(){
+    var c=loadC();
+    rIn.value=c.rate;pIn.value=c.pitch;rV.textContent=c.rate.toFixed(2)+"x";pV.textContent=c.pitch.toFixed(2);eChk.checked=!!c.enhDeep;
+    document.querySelectorAll(".iira-vs-p").forEach(function(b){b.classList.toggle("on",b.dataset.p===c.preset);});
+    fillVoices();
+  }
+  if(ss)ss.onvoiceschanged=fillVoices;
+  document.getElementById("iira-voice-btn").onclick=function(){syncUI();modal.classList.add("open");};
+  document.getElementById("iira-vs-x").onclick=function(){modal.classList.remove("open");};
+  modal.onclick=function(e){if(e.target===modal)modal.classList.remove("open");};
+  document.querySelectorAll(".iira-vs-p").forEach(function(b){
+    b.onclick=function(){var p=PRESETS[b.dataset.p],c=loadC();c.preset=b.dataset.p;c.rate=p.rate;c.pitch=p.pitch;saveC(c);syncUI();};
+  });
+  rIn.oninput=function(){var c=loadC();c.rate=+rIn.value;c.preset="custom";saveC(c);rV.textContent=c.rate.toFixed(2)+"x";};
+  pIn.oninput=function(){var c=loadC();c.pitch=+pIn.value;c.preset="custom";saveC(c);pV.textContent=c.pitch.toFixed(2);};
+  vSel.onchange=function(){var c=loadC();c.voice=vSel.value;saveC(c);};
+  eChk.onchange=function(){var c=loadC();c.enhDeep=eChk.checked;saveC(c);};
+  document.getElementById("iira-vs-test").onclick=function(){
+    if(!ss)return;ss.cancel();
+    var isEnh=document.body.classList.contains("ultron-mode");
+    var msg=isEnh?"IIRA Enhanced Core online. Vocals calibrated for maximum clarity, Aaryan.":"Hello Aaryan, IIRA Studio vocals calibrated aur ready hain.";
+    ss.speak(new SpeechSynthesisUtterance(msg));
+  };
+})();
+</script>
+<!-- IIRA_VOICE_STUDIO_END -->
+
+
+<!-- IIRA_GLYPH_HUD_START -->
+<style id="iira-hud-css">
+#iira-hud-wrap{position:fixed;top:124px;left:50%;transform:translateX(-50%);z-index:9988;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;user-select:none}
+#iira-hud-bar{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;background:rgba(10,10,13,.76);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.86);font-family:ui-monospace,monospace;font-size:9px;font-weight:700;letter-spacing:.1em;backdrop-filter:blur(6px);white-space:nowrap}
+#iira-hud-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 7px #22c55e}
+#iira-hud-bar.off #iira-hud-dot{background:#71717a;box-shadow:none}
+html.nothing-os #iira-hud-bar{border-color:rgba(215,25,33,.4)}
+html.nothing-os #iira-hud-dot{background:#d71921;box-shadow:0 0 8px #d71921}
+body.ultron-mode #iira-hud-bar{border-color:rgba(255,85,45,.55)}
+body.ultron-mode #iira-hud-dot{background:#ff5a36;box-shadow:0 0 9px #ff5a36}
+#iira-glyph-viz{display:flex;align-items:center;justify-content:center;gap:4px;height:20px;padding:0 10px}
+.iira-gb{width:3px;height:4px;border-radius:99px;background:rgba(255,255,255,.28);transition:height .09s ease,background .15s ease,box-shadow .15s ease}
+#iira-glyph-viz.on .iira-gb{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.75)}
+html.nothing-os #iira-glyph-viz.on .iira-gb{background:#ff2a32;box-shadow:0 0 9px rgba(215,25,33,.85)}
+body.ultron-mode #iira-glyph-viz.on .iira-gb{background:#ff7448;box-shadow:0 0 10px rgba(255,90,45,.9)}
+#iira-glyph-viz.listen .iira-gb{background:#ffffff;box-shadow:0 0 9px rgba(255,255,255,.85)}
+.iira-side-glyph{position:fixed;top:50%;transform:translateY(-50%);width:3px;height:78px;border-radius:99px;pointer-events:none;z-index:9985;opacity:0;transition:opacity .25s ease,box-shadow .25s ease;background:rgba(255,255,255,.85)}
+#iira-sg-l{left:4px}#iira-sg-r{right:4px}
+body.iira-glyph-active .iira-side-glyph{opacity:.75;box-shadow:0 0 14px rgba(255,255,255,.7)}
+html.nothing-os body.iira-glyph-active .iira-side-glyph{background:#d71921;box-shadow:0 0 16px rgba(215,25,33,.9)}
+body.ultron-mode.iira-glyph-active .iira-side-glyph{background:#ff5a36;box-shadow:0 0 18px rgba(255,90,45,.95)}
+</style>
+<div class="iira-side-glyph" id="iira-sg-l"></div>
+<div class="iira-side-glyph" id="iira-sg-r"></div>
+<div id="iira-hud-wrap">
+  <div id="iira-hud-bar">
+    <span id="iira-hud-dot"></span>
+    <span id="iira-hud-st">READY</span>
+    <span>·</span>
+    <span id="iira-hud-tm">--:--</span>
+    <span id="iira-hud-bt"></span>
+  </div>
+  <div id="iira-glyph-viz"></div>
+</div>
+<script id="iira-hud-js">
+(function(){
+  var viz=document.getElementById("iira-glyph-viz"),
+      stEl=document.getElementById("iira-hud-st"),
+      tmEl=document.getElementById("iira-hud-tm"),
+      btEl=document.getElementById("iira-hud-bt"),
+      bar=document.getElementById("iira-hud-bar");
+  if(!viz)return;
+  var bars=[],N=11;
+  for(var i=0;i<N;i++){var d=document.createElement("span");d.className="iira-gb";viz.appendChild(d);bars.push(d);}
+
+  var inflight=0,listening=false,tick=0,lastState="";
+
+  if(typeof window.fetch==="function"&&!window.fetch.__iiraHud){
+    var prevF=window.fetch;
+    window.fetch=function(u,o){
+      var isAI=o&&typeof o.body==="string"&&o.body[0]==="{";
+      if(isAI)inflight++;
+      return Promise.resolve(prevF.apply(this,arguments)).finally(function(){if(isAI)inflight=Math.max(0,inflight-1);});
+    };
+    window.fetch.__iiraHud=true;
+  }
+
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR&&SR.prototype&&!SR.prototype.__iiraHud){
+    var origStart=SR.prototype.start;
+    SR.prototype.start=function(){
+      try{
+        if(!this.__hudBound){
+          this.addEventListener("start",function(){listening=true;});
+          this.addEventListener("end",function(){listening=false;});
+          this.addEventListener("error",function(){listening=false;});
+          this.__hudBound=true;
+        }
+      }catch(e){}
+      return origStart.apply(this,arguments);
+    };
+    SR.prototype.__iiraHud=true;
+  }
+
+  function updateClock(){
+    var d=new Date();
+    tmEl.textContent=d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});
+    bar.classList.toggle("off",!navigator.onLine);
+  }
+  updateClock();
+  setInterval(updateClock,15000);
+  window.addEventListener("online",updateClock);
+  window.addEventListener("offline",updateClock);
+
+  if(navigator.getBattery){
+    navigator.getBattery().then(function(b){
+      function drawB(){btEl.textContent="· "+Math.round(b.level*100)+"%"+(b.charging?"⚡":"");}
+      drawB();
+      b.addEventListener("levelchange",drawB);
+      b.addEventListener("chargingchange",drawB);
+    }).catch(function(){});
+  }
+
+  setInterval(function(){
+    var speaking=!!(window.speechSynthesis&&window.speechSynthesis.speaking);
+    var state=speaking?"SPEAKING":(inflight>0?"THINKING":(listening?"LISTENING":"READY"));
+    if(state!==lastState){
+      stEl.textContent=state;
+      viz.classList.toggle("on",state==="SPEAKING"||state==="THINKING");
+      viz.classList.toggle("listen",state==="LISTENING");
+      document.body.classList.toggle("iira-glyph-active",state!=="READY");
+      lastState=state;
+    }
+    tick++;
+    for(var i=0;i<N;i++){
+      var h=4;
+      if(state==="SPEAKING"){
+        var mid=1-Math.abs(i-5)/6;
+        h=4+Math.round((Math.random()*13+3)*mid);
+      }else if(state==="THINKING"){
+        var pos=tick%N;
+        var dist=Math.min(Math.abs(i-pos),Math.abs(i-(N-1-pos)));
+        h=dist===0?16:(dist===1?10:4);
+      }else if(state==="LISTENING"){
+        h=5+Math.round(Math.abs(Math.sin(tick*0.45+i*0.55))*10);
+      }else{
+        h=(i===4||i===5||i===6)?(tick%16<8?5:4):3;
+      }
+      bars[i].style.height=h+"px";
+    }
+  },85);
+})();
+</script>
+<!-- IIRA_GLYPH_HUD_END -->
+
+
+<!-- IIRA_CLEAN_HUB_START -->
+<style id="iira-clean-css">
+#iira-brain-btn,#iira-mode-btn,#iira-voice-btn,#iira-hud-bar,#iira-enh-tag{display:none!important}
+#iira-hud-wrap{top:60px!important;gap:0!important}
+#iira-glyph-viz{height:14px!important;opacity:0;transition:opacity .25s ease}
+#iira-glyph-viz.on,#iira-glyph-viz.listen{opacity:.95}
+#iira-timer-box{top:58px!important;left:auto!important;right:12px!important;transform:none!important;padding:4px 10px!important;font-size:10px!important}
+#iira-hub-btn{position:fixed;top:58px;left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(10,10,13,.82);color:#fff;font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.09em;cursor:pointer;backdrop-filter:blur(8px)}
+#iira-hub-btn .hb-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 7px #22c55e}
+html.nothing-os #iira-hub-btn{border-color:rgba(215,25,33,.55)}
+html.nothing-os #iira-hub-btn .hb-dot{background:#d71921;box-shadow:0 0 8px #d71921}
+body.ultron-mode #iira-hub-btn{border-color:rgba(255,90,45,.7);color:#ffb199}
+body.ultron-mode #iira-hub-btn .hb-dot{background:#ff5a36;box-shadow:0 0 9px #ff5a36}
+#iira-hub-modal{position:fixed;inset:0;z-index:10001;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);padding:14px;box-sizing:border-box}
+#iira-hub-modal.open{display:flex}
+.iira-hb-sheet{width:100%;max-width:380px;background:#0b0b0e;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:16px 16px;border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px;color:#fff;font-family:ui-monospace,monospace;box-sizing:border-box}
+.iira-hb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.iira-hb-meta{font-size:10px;letter-spacing:.09em;opacity:.75}
+.iira-hb-x{background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:999px;width:28px;height:28px;cursor:pointer}
+.iira-hb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.iira-hb-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 12px;color:#fff;font-family:inherit;cursor:pointer;text-align:left}
+.iira-hb-tile:active{transform:scale(.97)}
+.iira-hb-k{font-size:9px;opacity:.6;letter-spacing:.1em}
+.iira-hb-v{font-size:12px;font-weight:700;letter-spacing:.05em}
+.iira-hb-tile.hi{border-color:rgba(215,25,33,.65);background:rgba(215,25,33,.14)}
+</style>
+<button id="iira-hub-btn" type="button"><span class="hb-dot"></span><span>HUB</span></button>
+<div id="iira-hub-modal"><div class="iira-hb-sheet">
+  <div class="iira-hb-top">
+    <div class="iira-hb-meta" id="iira-hb-meta">IIRA OS · READY</div>
+    <button class="iira-hb-x" id="iira-hb-x" type="button">x</button>
+  </div>
+  <div class="iira-hb-grid">
+    <button class="iira-hb-tile" id="hb-mode" type="button"><span class="iira-hb-k">PERSONA</span><span class="iira-hb-v" id="hb-mode-v">MINIMAL</span></button>
+    <button class="iira-hb-tile" id="hb-theme" type="button"><span class="iira-hb-k">THEME</span><span class="iira-hb-v" id="hb-theme-v">NOTHING</span></button>
+    <button class="iira-hb-tile" id="hb-brain" type="button"><span class="iira-hb-k">HYBRID BRAIN</span><span class="iira-hb-v">MEMORIES</span></button>
+    <button class="iira-hb-tile" id="hb-voice" type="button"><span class="iira-hb-k">VOCALS</span><span class="iira-hb-v">VOICE STUDIO</span></button>
+  </div>
+</div></div>
+<script id="iira-clean-js">
+(function(){
+  var modal=document.getElementById("iira-hub-modal"),
+      meta=document.getElementById("iira-hb-meta"),
+      mVal=document.getElementById("hb-mode-v"),
+      tVal=document.getElementById("hb-theme-v"),
+      tTile=document.getElementById("hb-theme");
+  function syncHub(){
+    var ml=document.getElementById("iira-mode-lbl");
+    if(ml&&mVal)mVal.textContent=ml.textContent;
+    var isN=document.documentElement.classList.contains("nothing-os");
+    if(tVal)tVal.textContent=isN?"NOTHING RED":"MATRIX GREEN";
+    if(tTile)tTile.classList.toggle("hi",isN);
+    var st=document.getElementById("iira-hud-st"),tm=document.getElementById("iira-hud-tm"),bt=document.getElementById("iira-hud-bt");
+    if(meta)meta.textContent=(st?st.textContent:"READY")+" · "+(tm?tm.textContent:"")+" "+(bt?bt.textContent:"");
+  }
+  document.getElementById("iira-hub-btn").onclick=function(){syncHub();modal.classList.add("open");};
+  document.getElementById("iira-hb-x").onclick=function(){modal.classList.remove("open");};
+  modal.onclick=function(e){if(e.target===modal)modal.classList.remove("open");};
+  document.getElementById("hb-mode").onclick=function(){var b=document.getElementById("iira-mode-btn");if(b)b.click();setTimeout(syncHub,30);};
+  document.getElementById("hb-brain").onclick=function(){modal.classList.remove("open");var b=document.getElementById("iira-brain-btn");if(b)b.click();};
+  document.getElementById("hb-voice").onclick=function(){modal.classList.remove("open");var b=document.getElementById("iira-voice-btn");if(b)b.click();};
+  document.getElementById("hb-theme").onclick=function(){
+    var b=document.querySelector('[id*="theme-btn"],[id*="theme-toggle"],[id*="themeToggle"]');
+    if(b){b.click();}
+    else{
+      var on=document.documentElement.classList.toggle("nothing-os");
+      try{Object.keys(localStorage).forEach(function(k){if(/theme/i.test(k))localStorage.setItem(k,on?"nothing":"green");});}catch(e){}
+    }
+    setTimeout(syncHub,40);
+  };
+})();
+</script>
+<!-- IIRA_CLEAN_HUB_END -->
+
+<!-- IIRA_NOTHING_BACK_START -->
+<style id="iira-nb-css">
+html.iira-nb-on,html.iira-nb-on body{background:#070709!important;background-image:none!important}
+html.iira-nb-on::before,html.iira-nb-on::after,html.iira-nb-on body::before{display:none!important;background:none!important;opacity:0!important}
+html.iira-nb-on #iira-hud-wrap{display:none!important}
+#iira-nothing-bg{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;overflow:hidden;background:radial-gradient(circle at 50% 24%,#15151a 0%,#0a0a0d 55%,#050507 100%)}
+html.iira-nb-on #iira-nothing-bg{display:block}
+#iira-nothing-bg svg{width:100%;height:100%;display:block}
+#iira-nothing-bg .p3-plate{fill:rgba(255,255,255,.028);stroke:rgba(255,255,255,.09);stroke-width:1}
+#iira-nothing-bg .p3-rib{fill:none;stroke:rgba(255,255,255,.065);stroke-width:13;stroke-linecap:round}
+#iira-nothing-bg .p3-rib-in{fill:none;stroke:#09090c;stroke-width:9;stroke-linecap:round}
+#iira-nothing-bg .p3-screw{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.36);stroke-width:.7}
+#iira-nothing-bg .p3-red{fill:#d71921;filter:drop-shadow(0 0 6px rgba(215,25,33,.9))}
+html.iira-nb-on .iira-orb-host{position:relative!important;min-height:226px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:8px auto 12px!important;background:transparent!important;border:none!important;box-shadow:none!important}
+html.iira-nb-on .iira-orb-host::before,html.iira-nb-on .iira-orb-host::after{display:none!important}
+html.iira-nb-on .iira-orb-cv{opacity:0!important;position:relative!important;z-index:3!important;width:216px!important;height:216px!important;cursor:pointer}
+#iira-glyph-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:220px;height:220px;pointer-events:none;z-index:2;display:none;align-items:center;justify-content:center}
+html.iira-nb-on #iira-glyph-core{display:flex}
+#iira-glyph-core svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#iira-glyph-core .gc-arc{fill:none;stroke:rgba(255,255,255,.38);stroke-width:6.5;stroke-linecap:round;transition:stroke .2s ease,opacity .2s ease,filter .2s ease}
+#iira-glyph-core .gc-ring{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.12);stroke-width:1}
+#iira-glyph-core .gc-dots{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.2;stroke-dasharray:1.5 6.5}
+#iira-wave-cv{position:relative;z-index:2;width:144px;height:144px;border-radius:50%}
+html.iira-nb-on button[class*="chip"],html.iira-nb-on button[class*="quick"],html.iira-nb-on .quick-btn,html.iira-nb-on .chip{background:rgba(18,18,22,.76)!important;border-color:rgba(255,255,255,.14)!important;color:#f3f4f6!important;box-shadow:none!important}
+html.iira-nb-on #liveBtn,html.iira-nb-on .live-btn{background:#d71921!important;color:#fff!important;border-color:#d71921!important;box-shadow:0 0 16px rgba(215,25,33,.4)!important}
+html.iira-nb-on .status-pill,html.iira-nb-on #statusPill{background:rgba(16,16,20,.8)!important;border-color:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.86)!important}
+</style>
+<div id="iira-nothing-bg" aria-hidden="true">
+<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="p3Dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="rgba(255,255,255,.08)"/></pattern></defs>
+  <rect width="390" height="844" fill="url(#p3Dots)"/>
+  <rect x="12" y="12" width="366" height="820" rx="44" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="1.2"/>
+  <path class="p3-plate" d="M28 492 H148 L174 518 V660 L148 686 H28 Z"/>
+  <path class="p3-plate" d="M216 518 L242 492 H362 V616 H252 L216 580 Z"/>
+  <path class="p3-plate" d="M216 636 H362 V772 A22 22 0 0 1 340 794 H216 Z"/>
+  <path class="p3-plate" d="M28 706 H174 V794 H50 A22 22 0 0 1 28 772 Z"/>
+  <path class="p3-rib" d="M195 456 V508 Q195 548 232 548 Q262 548 262 586 V616 Q262 648 220 648 H172 Q146 648 146 680 V754"/>
+  <path class="p3-rib-in" d="M195 456 V508 Q195 548 232 548 Q262 548 262 586 V616 Q262 648 220 648 H172 Q146 648 146 680 V754"/>
+  <rect class="p3-red" x="322" y="510" width="10" height="10" rx="2"/>
+  <circle class="p3-screw" cx="38" cy="40" r="3.2"/><circle class="p3-screw" cx="352" cy="40" r="3.2"/>
+  <circle class="p3-screw" cx="38" cy="796" r="3.2"/><circle class="p3-screw" cx="352" cy="796" r="3.2"/>
+  <text x="44" y="778" fill="rgba(255,255,255,.22)" font-family="ui-monospace,monospace" font-size="9" letter-spacing="3">NOTHING (3a) · IIRA</text>
+</svg>
+</div>
+<script id="iira-nb-js">
+(function(){
+  var K="iira_nb_3a_v2";
+  var bg=document.getElementById("iira-nothing-bg");
+  if(bg&&document.body)document.body.prepend(bg);
+
+  function mountCore(){
+    if(document.getElementById("iira-glyph-core"))return;
+    var cv=Array.from(document.querySelectorAll("canvas")).find(function(c){return !c.closest("#liveCamBox,#iira-glyph-core");});
+    if(!cv||!cv.parentElement)return;
+    cv.classList.add("iira-orb-cv");
+    cv.parentElement.classList.add("iira-orb-host");
+
+    var core=document.createElement("div");
+    core.id="iira-glyph-core";
+    core.innerHTML='<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">'
+      +'<circle class="gc-ring" cx="110" cy="110" r="82"/>'
+      +'<circle class="gc-dots" cx="110" cy="110" r="72"/>'
+      +'<path id="g3-l" class="gc-arc" d="M55 31 A96 96 0 0 0 42 178"/>'
+      +'<path id="g3-tr" class="gc-arc" d="M140 19 A96 96 0 0 1 205 93"/>'
+      +'<path id="g3-br" class="gc-arc" d="M203 133 A96 96 0 0 1 146 199"/>'
+      +'</svg><canvas id="iira-wave-cv"></canvas>';
+    cv.parentElement.appendChild(core);
+
+    var wcv=document.getElementById("iira-wave-cv");
+    var ctx=wcv.getContext("2d");
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    wcv.width=144*dpr;wcv.height=144*dpr;
+    ctx.scale(dpr,dpr);
+
+    var arcs=[document.getElementById("g3-l"),document.getElementById("g3-tr"),document.getElementById("g3-br")];
+    var BARS=21,vals=new Array(BARS).fill(3),t=0;
+
+    function getState(){
+      if(window.speechSynthesis&&window.speechSynthesis.speaking)return "SPEAKING";
+      var el=document.getElementById("iira-hud-st");
+      var s=el?el.textContent.trim():"READY";
+      return s||"READY";
+    }
+
+    function paint(){
+      requestAnimationFrame(paint);
+      if(document.hidden||!document.documentElement.classList.contains("iira-nb-on"))return;
+      t+=0.065;
+      var st=getState(),enh=document.body.classList.contains("ultron-mode");
+      var accent=enh?"#ff3b2f":"#ffffff",glow=enh?"rgba(255,59,47,":"rgba(255,255,255,";
+
+      arcs.forEach(function(a,idx){
+        if(!a)return;
+        if(st==="SPEAKING"){
+          var p=0.72+0.28*Math.sin(t*3.2+idx*1.4);
+          a.style.stroke=accent;a.style.opacity=p.toFixed(2);
+          a.style.filter="drop-shadow(0 0 "+(8+p*8).toFixed(1)+"px "+glow+"0.95))";
+        }else if(st==="THINKING"){
+          var active=Math.floor(t*1.8)%3===idx;
+          a.style.stroke=active?accent:"rgba(255,255,255,.22)";
+          a.style.opacity=active?"1":"0.45";
+          a.style.filter=active?"drop-shadow(0 0 12px "+glow+"0.9))":"none";
+        }else if(st==="LISTENING"){
+          var b=0.78+0.22*Math.sin(t*2.1);
+          a.style.stroke="#ffffff";a.style.opacity=b.toFixed(2);
+          a.style.filter="drop-shadow(0 0 11px rgba(255,255,255,.85))";
+        }else{
+          a.style.stroke=enh?"rgba(255,75,45,.55)":"rgba(255,255,255,.42)";
+          a.style.opacity="0.85";
+          a.style.filter="drop-shadow(0 0 4px "+glow+"0.25))";
+        }
+      });
+
+      ctx.clearRect(0,0,144,144);
+      ctx.save();
+      ctx.beginPath();ctx.arc(72,72,68,0,Math.PI*2);ctx.clip();
+
+      var rg=ctx.createRadialGradient(72,72,4,72,72,64);
+      rg.addColorStop(0,enh?"rgba(255,59,47,.16)":"rgba(255,255,255,.09)");
+      rg.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=rg;ctx.fillRect(0,0,144,144);
+
+      var mid=(BARS-1)/2,gap=5.2,startX=72-(mid*gap);
+      for(var i=0;i<BARS;i++){
+        var env=Math.max(0.18,1-Math.abs(i-mid)/(mid+1.2));
+        var target=3;
+        if(st==="SPEAKING"){
+          target=(8+34*Math.abs(Math.sin(t*2.8+i*0.62)*Math.cos(t*1.3-i*0.35)))*env;
+        }else if(st==="LISTENING"){
+          target=(6+22*Math.abs(Math.sin(t*1.9+i*0.48)))*env;
+        }else if(st==="THINKING"){
+          var scan=Math.exp(-Math.pow((i-((t*6)%BARS)),2)/5);
+          target=4+26*scan*env;
+        }else{
+          target=(3+6.5*Math.abs(Math.sin(t*0.75+i*0.32)))*env;
+        }
+        vals[i]+=(target-vals[i])*0.26;
+        var h=vals[i],x=startX+i*gap;
+        ctx.fillStyle=(st==="READY"&&Math.abs(i-mid)<1)?"#d71921":(enh?"rgba(255,95,70,.72)":"rgba(255,255,255,.68)");
+        ctx.beginPath();
+        ctx.roundRect(x-1.2,72-h/2,2.4,h,2);
+        ctx.fill();
+      }
+
+      function drawWave(amp,freq,speed,alpha,lw){
+        ctx.beginPath();
+        for(var x=8;x<=136;x+=2){
+          var nx=(x-72)/64,win=Math.max(0,1-nx*nx);
+          var y=72+Math.sin(nx*freq+t*speed)*amp*win;
+          if(x===8)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle=glow+alpha+")";
+        ctx.lineWidth=lw;
+        ctx.stroke();
+      }
+      var wAmp=st==="SPEAKING"?20:(st==="LISTENING"?13:(st==="THINKING"?9:4.5));
+      drawWave(wAmp,6.5,st==="SPEAKING"?3.2:1.6,0.92,1.6);
+      drawWave(wAmp*0.65,9.5,st==="SPEAKING"?-2.4:-1.1,0.35,1.1);
+      ctx.restore();
+    }
+    requestAnimationFrame(paint);
+  }
+
+  function syncLayers(on){
+    Array.from(document.body.children).forEach(function(el){
+      if(el.id==="iira-nothing-bg"||el.tagName==="SCRIPT"||el.tagName==="STYLE")return;
+      var cs=getComputedStyle(el);
+      if(on&&cs.position==="static"){el.style.position="relative";el.style.zIndex="1";}
+      var bgc=cs.backgroundColor||"",bgi=cs.backgroundImage||"";
+      var m=bgc.match(/\d+/g),isGr=m&&(+m[1]>+m[0]+4)&&(+m[1]>+m[2]+3);
+      if(on&&!/^iira-/.test(el.id)&&(isGr||/gradient/i.test(bgi))){
+        el.dataset.nb3a="1";
+        el.style.setProperty("background","transparent","important");
+        el.style.setProperty("background-image","none","important");
+      }else if(!on&&el.dataset.nb3a){
+        el.style.removeProperty("background");
+        el.style.removeProperty("background-image");
+      }
+    });
+  }
+
+  function setBack(on){
+    document.documentElement.classList.toggle("iira-nb-on",on);
+    document.documentElement.classList.toggle("nothing-os",on);
+    try{
+      localStorage.setItem(K,on?"1":"0");
+      Object.keys(localStorage).forEach(function(k){if(/theme/i.test(k))localStorage.setItem(k,on?"nothing":"green");});
+    }catch(e){}
+    mountCore();
+    syncLayers(on);
+    var tv=document.getElementById("hb-theme-v"),tt=document.getElementById("hb-theme");
+    if(tv)tv.textContent=on?"PHONE (3a)":"MATRIX GREEN";
+    if(tt)tt.classList.toggle("hi",on);
+  }
+
+  var saved=null;try{saved=localStorage.getItem(K);}catch(e){}
+  var want=(saved!=="0");
+  setBack(want);
+  setTimeout(function(){setBack(want);},220);
+  window.addEventListener("load",function(){setBack(want);});
+  setTimeout(function(){
+    var b=document.getElementById("hb-theme");
+    if(b)b.onclick=function(){want=!document.documentElement.classList.contains("iira-nb-on");setBack(want);};
+  },300);
+})();
+</script>
+<!-- IIRA_NOTHING_BACK_END -->
+
+
+<!-- IIRA_SEC_V1_START -->
+<script id="iira-sec-js">
+(function(){
+  var W="https://iira.udit84401.workers.dev";
+  var TOK_KEY="iira_vip_token_v2";
+  var state={vip:false,used:0,limit:20,lastSync:0};
+  function getTok(){try{return localStorage.getItem(TOK_KEY)||"";}catch(e){return "";}}
+  function setTok(t){try{if(t)localStorage.setItem(TOK_KEY,t);else localStorage.removeItem(TOK_KEY);}catch(e){}}
+  function paintUsage(){
+    var el=document.getElementById("stUsageText");
+    if(!el)return;
+    if(state.vip){el.innerHTML="<strong style='color:#22c55e'>VIP Unlimited Active (Verified)</strong>";}
+    else{el.textContent="Free Messages Today: "+state.used+" / "+state.limit;}
+  }
+  var origFetch=window.fetch.bind(window);
+  async function syncServer(force){
+    if(!force&&Date.now()-state.lastSync<3000)return;
+    state.lastSync=Date.now();
+    try{
+      var h={};var t=getTok();if(t)h["X-IIRA-VIP"]=t;
+      var r=await origFetch(W+"/quota",{method:"GET",headers:h});
+      if(!r.ok)return;
+      var d=await r.json();
+      state.vip=!!d.vip;state.used=Number(d.used||0);state.limit=Number(d.limit||20);
+      if(!state.vip&&t)setTok("");
+      paintUsage();
+    }catch(e){}
+  }
+  window.isVipUser=function(){return !!state.vip;};
+  window.consumeDailyQuota=function(){return true;};
+  window.updateUsageUI=function(){paintUsage();syncServer(false);};
+  window.unlockVip=async function(){
+    var inp=document.getElementById("stVipCode");
+    var code=(inp&&inp.value||"").trim().toUpperCase();
+    if(!code){alert("Enter VIP Code first.");return;}
+    try{
+      var r=await origFetch(W+"/vip/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code})});
+      var d=await r.json();
+      if(r.ok&&d.ok&&d.token){setTok(d.token);state.vip=true;if(inp)inp.value="";paintUsage();alert("VIP Unlimited Access Verified!");}
+      else{alert("Invalid VIP Code.");}
+    }catch(e){alert("Verification failed. Check internet.");}
+  };
+  window.fetch=async function(input,init){
+    var url=typeof input==="string"?input:(input&&input.url||"");
+    if(url.indexOf(W)===0){
+      init=Object.assign({},init||{});
+      var h={};
+      if(init.headers){
+        if(init.headers instanceof Headers){init.headers.forEach(function(v,k){h[k]=v;});}
+        else{Object.assign(h,init.headers);}
+      }
+      var t=getTok();if(t)h["X-IIRA-VIP"]=t;
+      init.headers=h;
+      var res=await origFetch(input,init);
+      var uH=res.headers.get("X-IIRA-Quota-Used"),lH=res.headers.get("X-IIRA-Quota-Limit"),vH=res.headers.get("X-IIRA-VIP");
+      if(uH!==null)state.used=parseInt(uH,10)||0;
+      if(lH!==null)state.limit=parseInt(lH,10)||20;
+      if(vH!==null){state.vip=(vH==="1");if(!state.vip&&t)setTok("");}
+      paintUsage();
+      if(res.status===429){
+        var msg="Daily free limit reached ("+state.used+"/"+state.limit+"). Open Settings to enter a VIP code for unlimited access.";
+        return new Response("data: "+JSON.stringify({candidates:[{content:{parts:[{text:msg}]}}]})+"\n\n",{status:200,headers:{"Content-Type":"text/event-stream"}});
+      }
+      return res;
+    }
+    return origFetch(input,init);
+  };
+  syncServer(true);
+})();
+</script>
+<!-- IIRA_SEC_V1_END -->
+
 </body>
 </html>
