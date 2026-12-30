@@ -1,6 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- IIRA_APK_BRIDGE_START -->
+<script id="iira-apk-bridge">
+(function(){
+  var native=function(){return window.IiraNative||null;};
+  var curUtt=null;
+  if(!window.SpeechSynthesisUtterance){
+    window.SpeechSynthesisUtterance=function(t){
+      this.text=t||"";this.lang="en-IN";this.pitch=1;this.rate=1;this.volume=1;this.voice=null;
+      this.onstart=null;this.onend=null;this.onerror=null;
+    };
+  }
+  if(!window.speechSynthesis||native()){
+    var ss={
+      speaking:false,pending:false,paused:false,onvoiceschanged:null,
+      getVoices:function(){return [{name:"IIRA Android Voice",lang:"en-IN",default:true,localService:true},{name:"IIRA Hindi Voice",lang:"hi-IN",default:false,localService:true}];},
+      cancel:function(){
+        ss.speaking=false;curUtt=null;
+        var n=native();if(n&&n.stopSpeak){try{n.stopSpeak();}catch(e){}}
+      },
+      pause:function(){},resume:function(){},
+      addEventListener:function(){},removeEventListener:function(){},
+      speak:function(u){
+        if(!u)return;
+        ss.cancel();curUtt=u;ss.speaking=true;
+        try{if(typeof u.onstart==="function")u.onstart();}catch(e){}
+        var n=native();
+        if(n&&n.speak){try{n.speak(String(u.text||""),Number(u.pitch)||1,Number(u.rate)||1,String(u.lang||"en-IN"));return;}catch(e){}}
+        setTimeout(function(){if(window.__iiraTtsEnd)window.__iiraTtsEnd();},120);
+      }
+    };
+    window.__iiraTtsEnd=function(){
+      ss.speaking=false;var u=curUtt;curUtt=null;
+      if(u&&typeof u.onend==="function"){try{u.onend();}catch(e){}}
+    };
+    try{Object.defineProperty(window,"speechSynthesis",{value:ss,configurable:true,writable:true});}
+    catch(e){window.speechSynthesis=ss;}
+  }
+  if(native()||(!window.SpeechRecognition&&!window.webkitSpeechRecognition)){
+    var curRec=null;
+    function NativeSR(){
+      this.lang="en-IN";this.continuous=false;this.interimResults=false;
+      this.onstart=null;this.onresult=null;this.onerror=null;this.onend=null;
+    }
+    NativeSR.prototype.start=function(){
+      curRec=this;
+      var n=native();
+      if(n&&n.startListen){try{n.startListen(this.lang||"en-IN");return;}catch(e){}}
+      var self=this;
+      setTimeout(function(){
+        try{if(self.onerror)self.onerror({error:"not-supported"});}catch(e){}
+        try{if(self.onend)self.onend();}catch(e){}
+      },50);
+    };
+    NativeSR.prototype.stop=function(){
+      var n=native();if(n&&n.stopListen){try{n.stopListen();}catch(e){}}
+      var r=curRec;curRec=null;
+      if(r&&typeof r.onend==="function"){try{r.onend();}catch(e){}}
+    };
+    NativeSR.prototype.abort=NativeSR.prototype.stop;
+    window.__iiraSttStart=function(){if(curRec&&curRec.onstart){try{curRec.onstart();}catch(e){}}};
+    window.__iiraSttResult=function(txt){
+      if(!curRec||!curRec.onresult)return;
+      var alt=[{transcript:String(txt||""),confidence:0.99}];
+      alt.isFinal=true;
+      try{curRec.onresult({resultIndex:0,results:[alt]});}catch(e){}
+    };
+    window.__iiraSttErr=function(code){
+      var r=curRec;curRec=null;
+      if(r&&r.onerror){try{r.onerror({error:code||"unknown"});}catch(e){}}
+      if(r&&r.onend){try{r.onend();}catch(e){}}
+    };
+    window.__iiraSttEnd=function(){
+      var r=curRec;curRec=null;
+      if(r&&r.onend){try{r.onend();}catch(e){}}
+    };
+    window.SpeechRecognition=NativeSR;
+    window.webkitSpeechRecognition=NativeSR;
+  }
+})();
+</script>
+<!-- IIRA_APK_BRIDGE_END -->
+
+
 <!-- IIRA_SPEED_HEAD_START -->
 <link rel="dns-prefetch" href="https://iira.udit84401.workers.dev">
 <link rel="preconnect" href="https://iira.udit84401.workers.dev" crossorigin>
